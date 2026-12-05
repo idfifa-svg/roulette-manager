@@ -116,6 +116,18 @@ if ("serviceWorker" in navigator) {
   </section>
 
   <section class="panel">
+    <h2>통합 흐름 분석 · v9</h2>
+    <div class="analysis-controls">
+      <label>분석 구간<select id="flowWindow"><option value="10">최근 10회</option><option value="20" selected>최근 20회</option><option value="50">최근 50회</option><option value="100">최근 100회</option><option value="all">전체 기록</option></select></label>
+      <div class="muted" id="flowCount" style="align-self:end;padding:10px 0">분석 기록 0회</div>
+    </div>
+    <div class="wheel-top"><strong>① 숫자 흐름</strong><div id="numberFlow" class="analysis-grid"></div></div>
+    <div class="wheel-top"><strong>② 섹터 흐름</strong><div id="sectorFlow" class="analysis-grid"></div></div>
+    <div class="wheel-top"><strong>③ 전략 성과·위험 지표</strong><div id="strategyRisk" class="history"></div></div>
+    <p class="note">연속 출현과 과거 성과를 요약한 기록 분석입니다. 각 회전은 독립적인 무작위 결과이며, 이 지표는 다음 결과를 예측하거나 당첨 확률을 높이지 않습니다. 최대 낙폭은 전략별 회차 손익을 누적한 값의 고점 대비 하락폭입니다.</p>
+  </section>
+
+  <section class="panel">
     <div class="row"><h2 style="margin:0">6. 숫자 및 결과 기록</h2><span class="muted" id="count">0회</span></div>
     <div class="resultbox" style="margin-top:12px">
       <div class="row"><strong>숫자 출현 빈도 · 실제 미국식 룰렛 휠 배열</strong><span class="muted" id="wheelTotal">0회</span></div>
@@ -137,7 +149,7 @@ if ("serviceWorker" in navigator) {
       <p class="note">최근 10·20·50·100회는 가장 최근 결과부터 계산합니다. 섹터 비율은 전체 기록 중 해당 조건에 해당하는 숫자의 비율이며, 0과 00은 여섯 섹터 모두에 포함되지 않습니다. 과거 빈도는 다음 회전 결과를 예측하거나 당첨 확률을 높여주지 않습니다.</p>
     </div>
     <div class="resultbox" style="margin-top:12px">
-      <strong>기록 데이터 관리 · v7</strong>
+      <strong>기록 데이터 관리 · v8</strong>
       <p class="note">JSON 백업은 설정·가상 잔액·전략 진행 상태·전체 기록을 보존합니다. CSV는 스프레드시트 분석용 기록 파일입니다.</p>
       <div class="actions" style="flex-wrap:wrap">
         <button class="ghost" id="exportJsonBtn">전체 백업(JSON)</button>
@@ -332,8 +344,39 @@ function renderSectorRatios(){
  const names={low:'저수',high:'고수',even:'짝수',odd:'홀수',red:'빨강',black:'검정'};
  document.getElementById('sectorRatios').innerHTML=Object.entries(counts).map(([id,count])=>`<div class="analysis-card"><strong>${names[id]}</strong><div class="amount" style="font-size:20px;margin:2px 0">${total?(count/total*100).toFixed(1):'0.0'}%</div><div class="muted">${count}회 / 전체 ${total}회</div></div>`).join('');
 }
+function renderIntegratedAnalysis(){
+ const size=document.getElementById('flowWindow')?.value||'20';
+ const all=Array.isArray(state.history)?state.history:[];
+ const list=size==='all'?all:all.slice(-Number(size));
+ document.getElementById('flowCount').textContent=`분석 기록 ${list.length}회 / 전체 ${all.length}회`;
+ const latest=list.length?String(list[list.length-1].number):'기록 없음';
+ const run=(fn)=>{let n=0;for(let i=list.length-1;i>=0;i--){if(fn(String(list[i].number)))n++;else break;}return n;};
+ const numberRun=run(n=>n===latest);
+ const valid=list.map(h=>String(h.number)).filter(n=>n!=='0'&&n!=='00');
+ const redRun=run(n=>Number(n)>=1&&Number(n)<=36&&wheelRed.has(Number(n)));
+ const blackRun=run(n=>Number(n)>=1&&Number(n)<=36&&!wheelRed.has(Number(n)));
+ const parityRun=(even)=>run(n=>Number(n)>=1&&Number(n)<=36&&(Number(n)%2===0)===even);
+ const lowRun=run(n=>Number(n)>=1&&Number(n)<=18);
+ const highRun=run(n=>Number(n)>=19&&Number(n)<=36);
+ const numberCounts={};list.forEach(h=>{const n=String(h.number);numberCounts[n]=(numberCounts[n]||0)+1;});
+ const frequent=Object.entries(numberCounts).sort((a,b)=>b[1]-a[1]||wheelOrder.indexOf(a[0])-wheelOrder.indexOf(b[0])).slice(0,3);
+ const cards=[['최근 결과',latest],['동일 숫자 연속',`${numberRun}회`],['최근 최다 출현',frequent.length?frequent.map(([n,c])=>`${n} (${c})`).join(' · '):'기록 없음'],['유효 숫자 비중',`${list.length?(valid.length/list.length*100).toFixed(1):'0.0'}%`]];
+ document.getElementById('numberFlow').innerHTML=cards.map(([a,b])=>`<div class="analysis-card"><strong>${a}</strong><div>${b}</div></div>`).join('');
+ const sectorDefs=[['빨강',n=>Number(n)>=1&&Number(n)<=36&&wheelRed.has(Number(n)),redRun],['검정',n=>Number(n)>=1&&Number(n)<=36&&!wheelRed.has(Number(n)),blackRun],['짝수',n=>Number(n)>=1&&Number(n)<=36&&Number(n)%2===0,parityRun(true)],['홀수',n=>Number(n)>=1&&Number(n)<=36&&Number(n)%2===1,parityRun(false)],['저수',n=>Number(n)>=1&&Number(n)<=18,lowRun],['고수',n=>Number(n)>=19&&Number(n)<=36,highRun]];
+ document.getElementById('sectorFlow').innerHTML=sectorDefs.map(([name,fn,streak])=>{const count=list.filter(h=>fn(String(h.number))).length;const pct=list.length?count/list.length*100:0;return `<div class="analysis-card"><strong>${name}</strong><div class="amount" style="font-size:20px;margin:3px 0">${count}회 · ${pct.toFixed(1)}%</div><div class="muted">현재 연속 ${streak}회</div></div>`;}).join('');
+ const names={martingale:'마틴게일',fibonacci:'피보나치',dalembert:'달랑베르',paroli:'파롤리',oscar:'오스카 그라인드',flat:'플랫 베팅',labouchere:'라부셰르'};
+ const strategyIds=Object.keys(names);
+ document.getElementById('strategyRisk').innerHTML=strategyIds.map(id=>{
+  const hs=list.filter(h=>(h.strategy||state.strategy)===id);
+  if(!hs.length)return `<div class="entry"><div class="row"><strong>${names[id]}</strong><span class="muted">분석 기록 없음</span></div></div>`;
+  let equity=0,peak=0,maxDD=0,losing=0,maxLosing=0,net=0;
+  hs.forEach(h=>{const delta=Number.isFinite(h.walletDelta)?h.walletDelta:(h.outcomes||[]).reduce((v,o)=>v+(o.win?1:-1)*Number(o.bet||0),0);net+=delta;equity+=delta;peak=Math.max(peak,equity);maxDD=Math.max(maxDD,peak-equity);if(delta<0){losing++;maxLosing=Math.max(maxLosing,losing);}else losing=0;});
+  const os=hs.flatMap(h=>h.outcomes||[]),wins=os.filter(o=>o.win).length,rate=os.length?wins/os.length*100:0;
+  return `<div class="entry"><div class="row"><strong>${names[id]}</strong><b class="${net>=0?'win':'loss'}">${net>0?'+':''}${money(net)}</b></div><div class="analysis-grid" style="margin-top:8px"><div><div class="muted">플레이 / 적중률</div><b>${hs.length}회 / ${rate.toFixed(1)}%</b></div><div><div class="muted">최대 연속 손실 회차</div><b>${maxLosing}회</b></div><div><div class="muted">최대 낙폭</div><b class="loss">${money(maxDD)}</b></div><div><div class="muted">판정 건수</div><b>${os.length}건</b></div></div></div>`;
+ }).join('');
+}
 function renderHistory(){const el=document.getElementById('history');el.innerHTML='';document.getElementById('count').textContent=state.history.length+'회';
- renderWheelFrequency();if(!state.history.length){el.innerHTML='<div class="muted">아직 기록이 없습니다.</div>';return;}
+ renderWheelFrequency();renderIntegratedAnalysis();if(!state.history.length){el.innerHTML='<div class="muted">아직 기록이 없습니다.</div>';return;}
  [...state.history].reverse().forEach(h=>{const div=document.createElement('div');div.className='entry';const outcomes=h.outcomes.map(o=>`${o.name} <b class="${o.win?'win':'loss'}">${o.win?'적중':'실패'}</b> (${money(o.bet)})`).join(' · ');
  div.innerHTML=`<strong>${h.number}</strong><span class="muted">${new Date(h.time).toLocaleString('ko-KR')}</span><div style="margin-top:5px">${outcomes||'기록 당시 선택된 섹터 없음'}</div>`;el.appendChild(div);});
 }
@@ -393,9 +436,11 @@ document.getElementById('walletResetBtn').onclick=()=>{if(!confirm('가상 칩 �
 document.getElementById('undoBtn').onclick=()=>{if(!state.history.length)return;if(!confirm('마지막 숫자 기록을 취소할까요?'))return;state.history.pop();replay();};
 document.getElementById('resetBtn').onclick=()=>{if(!confirm('모든 설정과 기록을 초기화할까요?'))return;state=fresh();selected=null;document.getElementById('strategy').value=state.strategy;document.getElementById('chosen').textContent='선택 없음';document.getElementById('recordBtn').disabled=true;document.getElementById('lastResult').hidden=true;save();document.getElementById('frequencyWindow').addEventListener('change',renderWheelFrequency);
 document.getElementById('trendNumber').addEventListener('change',renderNumberTrend);
+document.getElementById('flowWindow').addEventListener('change',renderIntegratedAnalysis);
 renderSettings();renderPad();renderStatus();renderHistory();};
 document.getElementById('frequencyWindow').addEventListener('change',renderWheelFrequency);
 document.getElementById('trendNumber').addEventListener('change',renderNumberTrend);
+document.getElementById('flowWindow').addEventListener('change',renderIntegratedAnalysis);
 renderSettings();renderPad();renderStatus();renderHistory();
 </script>
 </body>
