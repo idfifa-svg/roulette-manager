@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<title>가상 룰렛 전략 시뮬레이터 v13</title>
+<title>가상 룰렛 전략 시뮬레이터 v14</title>
 <style>
 :root{--bg:#0b1220;--panel:#151f30;--panel2:#1d2a3d;--line:#2b3a50;--text:#f3f6fb;--muted:#a8b4c5;--green:#24b47e;--red:#e05260;--gold:#e9b949}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
@@ -57,7 +57,7 @@ if ("serviceWorker" in navigator) {
 </head>
 <body>
 <main>
-  <h1>🎯 가상 룰렛 전략 시뮬레이터 <span class="muted">v13</span></h1>
+  <h1>🎯 가상 룰렛 전략 시뮬레이터 <span class="muted">v14</span></h1>
   <div class="sub">미국식 룰렛 · 가상 칩으로 플레이하고 전략을 연습하는 시뮬레이터</div>
   <section class="panel">
     <div class="row"><h2 style="margin:0">가상 칩 잔액</h2><strong id="walletBalance" class="amount" style="margin:0">100,000 칩</strong></div>
@@ -149,7 +149,8 @@ if ("serviceWorker" in navigator) {
     <select id="btStrategy"><option value="all">7개 전략 전체 비교</option><option value="martingale">마틴게일</option><option value="fibonacci">피보나치</option><option value="dalembert">달랑베르</option><option value="paroli">파롤리</option><option value="oscar">오스카 그라인드</option><option value="flat">플랫 베팅</option><option value="labouchere">라부셰르</option></select>
     <div class="actions" style="margin-top:8px;flex-wrap:wrap">
       <button class="primary" id="runBacktest">백테스트 실행</button>
-      <button class="ghost" id="optimizeBacktest">설정 조합 실험</button>
+      <button class="ghost" id="optimizeBacktest">전략 최적화 실행</button>
+      <button class="ghost" id="exportOptimizationCsv">최적화 보고서 CSV</button>
       <button class="ghost" id="saveBacktest">결과 저장</button>
       <button class="ghost" id="exportBacktestCsv">CSV 내보내기</button>
       <button class="ghost" id="loadBacktest">저장 결과 불러오기</button>
@@ -157,7 +158,7 @@ if ("serviceWorker" in navigator) {
     <div class="resultbox" id="backtestSummary" style="margin-top:12px"><span class="muted">백테스트 실행 버튼을 눌러 전략별 결과를 계산하세요.</span></div>
     <div class="backtest-table-wrap" id="backtestTable" style="margin-top:10px"></div>
     <div id="backtestChart"></div>
-    <div id="optimizationResults" class="resultbox" style="margin-top:10px"></div>
+    <div id="optimizationResults" class="resultbox" style="margin-top:10px"><span class="muted">전략 최적화 실행을 누르면 수익 중심·안정성 중심·균형형 결과를 비교합니다.</span></div>
     <div id="savedBacktestStatus" class="note" aria-live="polite"></div>
     <p class="note">주의: 백테스트는 과거 결과에 대한 가상 재계산이며 미래 성과를 보장하지 않습니다. 선택된 섹터는 각 과거 회차에 저장된 섹터를 사용합니다. 해당 회차의 총 배팅액이 남은 가상 자금보다 크면 그 회차 직전에 시뮬레이션을 중단합니다. 전략별 실제 구현 규칙과 초기금액 가정에 따라 결과가 달라집니다.</p>
   </section>
@@ -534,20 +535,54 @@ function runBacktest(){
 const btSavedKey='rouletteManagerBacktestSavedV11';
 function getSavedBacktests(){try{return JSON.parse(localStorage.getItem(btSavedKey)||'[]');}catch(e){return [];}}
 function refreshSavedBacktestSelect(){const el=document.getElementById('btSavedSelect');if(!el)return;const list=getSavedBacktests();el.innerHTML='<option value="">저장 결과 선택</option>'+list.map((x,i)=>`<option value="${i}">${new Date(x.createdAt).toLocaleString('ko-KR')} · ${x.results.length}개 전략</option>`).join('');}
+function optimizationRisk(r,bankroll){
+ const ddRatio=bankroll>0?r.maxDD/bankroll:1;
+ const streakRatio=r.played>0?r.maxLose/r.played:0;
+ return Math.max(0,Math.min(100,ddRatio*65+streakRatio*35+(r.stopped?15:0)));
+}
+function optimizationScores(r,bankroll){
+ const netPct=bankroll>0?r.net/bankroll*100:0;
+ const ddPct=bankroll>0?r.maxDD/bankroll*100:100;
+ const streakRate=r.played>0?r.maxLose/r.played*100:0;
+ const stoppedPenalty=r.stopped?20:0;
+ return {
+  profit:netPct,
+  stability:100-(ddPct*1.2)-(streakRate*1.5)-stoppedPenalty,
+  balanced:netPct-(ddPct*0.75)-(streakRate*0.5)-stoppedPenalty,
+  risk:optimizationRisk(r,bankroll)
+ };
+}
 function optimizeBacktest(){
- const base=Number(document.getElementById('btBase').value),bankroll=Number(document.getElementById('btBankroll').value),windowSize=document.getElementById('btWindow').value,selected=document.getElementById('btStrategy').value;
+ const base=Number(document.getElementById('btBase').value),bankroll=Number(document.getElementById('btBankroll').value),windowSize=document.getElementById('btWindow').value;
  if(!Number.isFinite(base)||base<=0||!Number.isFinite(bankroll)||bankroll<=0){alert('초기 배팅액과 시작 자금을 확인하세요.');return;}
  const all=state.history||[],history=windowSize==='all'?all:all.slice(-Number(windowSize));if(!history.length){alert('실험할 기록이 없습니다.');return;}
- const ids=selected==='all'?Object.keys(btStrategyNames):[selected],bases=[Math.max(1,Math.round(base/2)),base,base*2],caps=[0,base*3,base*5],stops=[0,base*5,base*10],runs=[];
- ids.forEach(id=>bases.forEach(b=>caps.forEach(c=>stops.forEach(sl=>{const r=backtestOne(id,history,b,bankroll,{cap:c,stopLoss:sl});runs.push({...r,base:b});}))));
- runs.sort((a,b)=>b.net-a.net||a.maxDD-b.maxDD);
- window.latestOptimization={createdAt:new Date().toISOString(),historyCount:history.length,runs};
- const top=runs.slice(0,10);document.getElementById('optimizationResults').innerHTML=`<strong>설정 조합 실험 결과 · ${runs.length}개 조합</strong><div class="muted" style="margin:6px 0">초기 배팅액 0.5배·1배·2배 × 상한 없음·3배·5배 × 손실 중단 없음·5배·10배를 비교했습니다. 순위는 과거 손익 우선, 동률이면 최대 낙폭이 작은 순서입니다.</div><div class="backtest-table-wrap"><table class="backtest-table"><thead><tr><th>전략</th><th>초기액</th><th>상한</th><th>손실중단</th><th>손익</th><th>최대낙폭</th><th>실행</th></tr></thead><tbody>${top.map(r=>`<tr><td>${r.name}</td><td>${Math.round(r.base).toLocaleString('ko-KR')}</td><td>${r.cap?Math.round(r.cap).toLocaleString('ko-KR'):'없음'}</td><td>${r.stopLoss?Math.round(r.stopLoss).toLocaleString('ko-KR'):'없음'}</td><td class="${r.net>=0?'win':'loss'}">${Math.round(r.net).toLocaleString('ko-KR')}</td><td>${Math.round(r.maxDD).toLocaleString('ko-KR')}</td><td>${r.played}회${r.stopped?'*':''}</td></tr>`).join('')}</tbody></table></div><div class="note">과거 기록에 맞춘 조합 순위이며 미래 성과를 예측하지 않습니다. 조합 실험은 현재 기록과 가상 자금에 영향을 주지 않습니다.</div>`;
+ // 항상 7개 전략을 대상으로 동일한 3×3×3 설정 조합을 비교합니다.
+ const ids=Object.keys(btStrategyNames),bases=[Math.max(1,Math.round(base/2)),base,base*2],caps=[0,base*3,base*5],stops=[0,base*5,base*10],runs=[];
+ ids.forEach(id=>bases.forEach(b=>caps.forEach(c=>stops.forEach(sl=>{
+  const r=backtestOne(id,history,b,bankroll,{cap:c,stopLoss:sl});
+  runs.push({...r,base:b,scores:optimizationScores(r,bankroll)});
+ }))));
+ const rank=(key)=>runs.slice().sort((a,b)=>b.scores[key]-a.scores[key]||a.maxDD-b.maxDD||b.net-a.net);
+ const profit=rank('profit')[0],stable=rank('stability')[0],balanced=rank('balanced')[0];
+ const top=runs.slice().sort((a,b)=>b.scores.balanced-a.scores.balanced||a.maxDD-b.maxDD).slice(0,15);
+ const payload={createdAt:new Date().toISOString(),historyCount:history.length,base,bankroll,windowSize,combinations:runs.length,profiles:{profit,stability:stable,balanced},runs};
+ window.latestOptimization=payload;
+ const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+ const profileCard=(label,r,desc)=>`<div class="analysis-card"><strong>${label} · ${r.name}</strong><div class="analysis-row"><span>초기 배팅액</span><b>${fmt(r.base)}</b></div><div class="analysis-row"><span>배팅 상한</span><b>${r.cap?fmt(r.cap):'없음'}</b></div><div class="analysis-row"><span>손실 중단</span><b>${r.stopLoss?fmt(r.stopLoss):'없음'}</b></div><div class="analysis-row"><span>최종 손익</span><b class="${r.net>=0?'win':'loss'}">${r.net>0?'+':''}${fmt(r.net)}</b></div><div class="analysis-row"><span>최대 낙폭 / 연속 손실</span><b>${fmt(r.maxDD)} / ${r.maxLose}회</b></div><div class="muted" style="margin-top:5px">${desc}</div></div>`;
+ const rows=top.map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td>${fmt(r.base)}</td><td>${r.cap?fmt(r.cap):'없음'}</td><td>${r.stopLoss?fmt(r.stopLoss):'없음'}</td><td class="${r.net>=0?'win':'loss'}">${r.net>0?'+':''}${fmt(r.net)}</td><td>${fmt(r.maxDD)}</td><td>${r.maxLose}회</td><td>${r.played}회</td><td>${r.scores.risk.toFixed(1)}</td></tr>`).join('');
+ document.getElementById('optimizationResults').innerHTML=`<strong>전략 자동 최적화 결과 · ${runs.length}개 조합</strong><div class="muted" style="margin:6px 0">분석 기록 ${history.length}회 · 7개 전략 × 초기 배팅액 3종 × 상한 3종 × 손실 중단 기준 3종. 기존 기록과 가상 잔액은 변경하지 않았습니다.</div><div class="analysis-grid" style="margin-top:9px">${profileCard('수익 중심',profit,'분석 구간의 최종 손익률이 가장 높은 조합')}${profileCard('안정성 중심',stable,'낙폭·연속 손실·중단 여부를 반영한 참고 점수가 가장 높은 조합')}${profileCard('균형형',balanced,'손익률과 낙폭·연속 손실을 함께 반영한 점수가 가장 높은 조합')}</div><div style="margin-top:12px"><strong>균형형 상위 15개 조합</strong><div class="backtest-table-wrap"><table class="backtest-table"><thead><tr><th>순위</th><th>전략</th><th>초기액</th><th>상한</th><th>손실중단</th><th>손익</th><th>최대낙폭</th><th>연속손실</th><th>실행</th><th>위험지수</th></tr></thead><tbody>${rows}</tbody></table></div></div><div class="note" style="margin-top:9px">평가 점수는 비교 편의를 위한 내부 산식이며 절대적인 안전도나 미래 수익 확률이 아닙니다. 과거 기록에 맞춘 최적화는 과적합될 수 있으므로, 분석에 사용하지 않은 별도 기록 구간에서도 결과를 확인하세요. 배팅 상한은 백테스트 기존 규칙에 따라 계산된 금액을 제한합니다.</div>`;
+}
+function exportOptimizationCsv(){
+ const data=window.latestOptimization;if(!data){alert('먼저 전략 최적화를 실행하세요.');return;}
+ const header=['profile_rank','strategy','base_bet','bet_cap','stop_loss','net','roi_percent','total_stake','played','hit_rate_percent','max_drawdown','max_consecutive_losing_rounds','stopped','risk_index','profit_score','stability_score','balanced_score'];
+ const rows=data.runs.map(r=>{const profile=r===data.profiles.profit?'profit':r===data.profiles.stability?'stability':r===data.profiles.balanced?'balanced':'';return [profile,r.strategy,r.base,r.cap,r.stopLoss,r.net,r.roi,r.totalStake,r.played,r.rate,r.maxDD,r.maxLose,r.stopped,r.scores.risk,r.scores.profit,r.scores.stability,r.scores.balanced];});
+ downloadBlob('\ufeff'+[header,...rows].map(row=>row.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8',`roulette-optimization-v14-${stamp()}.csv`);
+ document.getElementById('savedBacktestStatus').textContent=`전략 최적화 보고서 CSV 내보내기 완료 · ${rows.length}개 조합`;
 }
 function saveBacktest(){const data=window.latestBacktest;if(!data){alert('먼저 백테스트를 실행하세요.');return;}const list=getSavedBacktests();list.unshift(data);localStorage.setItem(btSavedKey,JSON.stringify(list.slice(0,30)));refreshSavedBacktestSelect();document.getElementById('savedBacktestStatus').textContent='백테스트 결과를 이 브라우저에 저장했습니다. 최대 30개까지 보관합니다.';}
 function loadBacktest(){const i=Number(document.getElementById('btSavedSelect').value);if(!Number.isInteger(i)||document.getElementById('btSavedSelect').value===''){alert('불러올 저장 결과를 선택하세요.');return;}const data=getSavedBacktests()[i];if(!data)return;window.latestBacktest=data;document.getElementById('btBase').value=data.base;document.getElementById('btBankroll').value=data.bankroll;document.getElementById('btWindow').value=data.windowSize;document.getElementById('btStrategy').value=data.selected;document.getElementById('btCap').value=data.cap||0;document.getElementById('btStopLoss').value=data.stopLoss||0;const rows=data.results.map(r=>`<tr><td><strong>${r.name}</strong></td><td class="${r.net>=0?'win':'loss'}">${Math.round(r.net).toLocaleString('ko-KR')}</td><td>${r.played}회${r.stopped?'*':''}</td><td>${r.rate.toFixed(1)}%</td><td>${Math.round(r.totalStake).toLocaleString('ko-KR')}</td><td>${Math.round(r.maxDD).toLocaleString('ko-KR')}</td><td>${r.maxLose}회</td></tr>`).join('');document.getElementById('backtestSummary').innerHTML=`<div class="row"><strong>저장된 백테스트</strong><b>${data.historyCount}회 기록</b></div><div class="muted">저장 시각 ${new Date(data.createdAt).toLocaleString('ko-KR')}</div>`;document.getElementById('backtestTable').innerHTML=`<table class="backtest-table"><thead><tr><th>전략</th><th>최종 손익</th><th>실행</th><th>적중률</th><th>누적 배팅</th><th>최대 낙폭</th><th>연속 손실</th></tr></thead><tbody>${rows}</tbody></table>`;drawBacktestChart(data.results,data.selected);document.getElementById('savedBacktestStatus').textContent='저장 결과를 불러왔습니다. 원본 플레이 기록은 변경하지 않았습니다.';}
-function exportBacktestCsv(){const data=window.latestBacktest;if(!data){alert('먼저 백테스트를 실행하거나 저장 결과를 불러오세요.');return;}const header=['strategy','name','start','end','net','roi_percent','total_stake','played','wins','decisions','hit_rate_percent','max_drawdown','max_consecutive_losing_rounds','stopped','bet_cap','stop_loss'];const rows=data.results.map(r=>[r.strategy,r.name,r.start,r.end,r.net,r.roi,r.totalStake,r.played,r.wins,r.decisions,r.rate,r.maxDD,r.maxLose,r.stopped,r.cap,r.stopLoss]);downloadBlob('\ufeff'+[header,...rows].map(row=>row.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8',`roulette-backtest-v13-${stamp()}.csv`);document.getElementById('savedBacktestStatus').textContent='백테스트 결과 CSV 내보내기를 완료했습니다.';}
-document.getElementById('optimizeBacktest').onclick=optimizeBacktest;document.getElementById('saveBacktest').onclick=saveBacktest;document.getElementById('loadBacktest').onclick=loadBacktest;document.getElementById('exportBacktestCsv').onclick=exportBacktestCsv;refreshSavedBacktestSelect();
+function exportBacktestCsv(){const data=window.latestBacktest;if(!data){alert('먼저 백테스트를 실행하거나 저장 결과를 불러오세요.');return;}const header=['strategy','name','start','end','net','roi_percent','total_stake','played','wins','decisions','hit_rate_percent','max_drawdown','max_consecutive_losing_rounds','stopped','bet_cap','stop_loss'];const rows=data.results.map(r=>[r.strategy,r.name,r.start,r.end,r.net,r.roi,r.totalStake,r.played,r.wins,r.decisions,r.rate,r.maxDD,r.maxLose,r.stopped,r.cap,r.stopLoss]);downloadBlob('\ufeff'+[header,...rows].map(row=>row.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8',`roulette-backtest-v14-${stamp()}.csv`);document.getElementById('savedBacktestStatus').textContent='백테스트 결과 CSV 내보내기를 완료했습니다.';}
+document.getElementById('optimizeBacktest').onclick=optimizeBacktest;document.getElementById('exportOptimizationCsv').onclick=exportOptimizationCsv;document.getElementById('saveBacktest').onclick=saveBacktest;document.getElementById('loadBacktest').onclick=loadBacktest;document.getElementById('exportBacktestCsv').onclick=exportBacktestCsv;refreshSavedBacktestSelect();
 function syncAfterDataLoad(){selected=null;document.getElementById('strategy').value=state.strategy;document.getElementById('liveBetCap').value=Number(state.maxBet)||0;defs.forEach(d=>enforceLiveBetCap(state.sectors[d.id]));document.getElementById('chosen').textContent='선택 없음';document.getElementById('recordBtn').disabled=true;document.getElementById('lastResult').hidden=true;document.getElementById('strategyNote').textContent=strategyDescription(state.strategy);renderSettings();renderPad();renderStatus();renderHistory();}
 document.getElementById('runBacktest').onclick=runBacktest;
 document.getElementById('exportJsonBtn').onclick=exportJson;
