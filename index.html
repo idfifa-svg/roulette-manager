@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<title>가상 룰렛 전략 시뮬레이터 v10</title>
+<title>가상 룰렛 전략 시뮬레이터 v12</title>
 <style>
 :root{--bg:#0b1220;--panel:#151f30;--panel2:#1d2a3d;--line:#2b3a50;--text:#f3f6fb;--muted:#a8b4c5;--green:#24b47e;--red:#e05260;--gold:#e9b949}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
@@ -57,7 +57,7 @@ if ("serviceWorker" in navigator) {
 </head>
 <body>
 <main>
-  <h1>🎯 가상 룰렛 전략 시뮬레이터 <span class="muted">v10</span></h1>
+  <h1>🎯 가상 룰렛 전략 시뮬레이터 <span class="muted">v12</span></h1>
   <div class="sub">미국식 룰렛 · 가상 칩으로 플레이하고 전략을 연습하는 시뮬레이터</div>
   <section class="panel">
     <div class="row"><h2 style="margin:0">가상 칩 잔액</h2><strong id="walletBalance" class="amount" style="margin:0">100,000 칩</strong></div>
@@ -77,6 +77,9 @@ if ("serviceWorker" in navigator) {
       <option value="flat">플랫 베팅</option>
       <option value="labouchere">라부셰르</option>
     </select>
+    <label for="liveBetCap" style="display:block;margin-top:12px">실제 전략 배팅 상한 (섹터별 칩)</label>
+    <input id="liveBetCap" type="number" min="0" step="100" value="0" style="width:100%;margin-top:6px">
+    <small class="muted">0 = 상한 없음 · 다음 배팅액이 상한을 초과하면 해당 섹터 전략을 최초 배팅 단계로 초기화합니다.</small>
     <p class="note" id="strategyNote">전략별 진행 규칙은 선택하면 여기에 표시됩니다. 전략을 변경하면 기존 결과 기록과 진행 단계가 초기화됩니다.</p>
   </section>
 
@@ -116,7 +119,7 @@ if ("serviceWorker" in navigator) {
   </section>
 
   <section class="panel">
-    <h2>통합 흐름 분석 · v9</h2>
+    <h2>통합 흐름 분석</h2>
     <div class="analysis-controls">
       <label>분석 구간<select id="flowWindow"><option value="10">최근 10회</option><option value="20" selected>최근 20회</option><option value="50">최근 50회</option><option value="100">최근 100회</option><option value="all">전체 기록</option></select></label>
       <div class="muted" id="flowCount" style="align-self:end;padding:10px 0">분석 기록 0회</div>
@@ -128,7 +131,7 @@ if ("serviceWorker" in navigator) {
   </section>
 
   <section class="panel">
-    <h2>고급 백테스트 · v11</h2>
+    <h2>고급 백테스트</h2>
     <p class="note">저장된 각 회차의 실제 결과와 당시 선택된 섹터를 그대로 사용하고, 선택한 전략의 금액 진행 규칙만 다시 적용합니다. 현재 기록이나 가상 칩 잔액은 변경하지 않습니다.</p>
     <div class="backtest-controls">
       <label>초기 섹터 배팅액<input id="btBase" type="number" min="1" step="100" value="1000"></label>
@@ -179,7 +182,7 @@ if ("serviceWorker" in navigator) {
       <p class="note">최근 10·20·50·100회는 가장 최근 결과부터 계산합니다. 섹터 비율은 전체 기록 중 해당 조건에 해당하는 숫자의 비율이며, 0과 00은 여섯 섹터 모두에 포함되지 않습니다. 과거 빈도는 다음 회전 결과를 예측하거나 당첨 확률을 높여주지 않습니다.</p>
     </div>
     <div class="resultbox" style="margin-top:12px">
-      <strong>기록 데이터 관리 · v8</strong>
+      <strong>기록 데이터 관리</strong>
       <p class="note">JSON 백업은 설정·가상 잔액·전략 진행 상태·전체 기록을 보존합니다. CSV는 스프레드시트 분석용 기록 파일입니다.</p>
       <div class="actions" style="flex-wrap:wrap">
         <button class="ghost" id="exportJsonBtn">전체 백업(JSON)</button>
@@ -210,14 +213,14 @@ const key='rouletteManagerV1';
 let state=load();
 let selected=null;
 function freshSector(initial=1000){return {initial,step:0,net:0,plays:0,wins:0,losses:0,cycleProfit:0,labSeq:[1,2,3]};}
-function fresh(){return {strategy:'martingale',walletStart:100000,wallet:100000,enabled:{black:true,red:false,even:false,odd:false,low:false,high:false},sectors:Object.fromEntries(defs.map(d=>[d.id,freshSector(d.initial)])),history:[],sessionId:1};}
-function load(){try{let s=JSON.parse(localStorage.getItem(key));if(s&&s.sectors&&s.enabled){defs.forEach(d=>{const q=s.sectors[d.id];if(q){if(!Number.isFinite(q.cycleProfit))q.cycleProfit=0;if(!Array.isArray(q.labSeq)||!q.labSeq.length)q.labSeq=[1,2,3];}});if(!Number.isFinite(s.sessionId))s.sessionId=1;(s.history||[]).forEach(h=>{if(!Number.isFinite(h.sessionId))h.sessionId=s.sessionId;if(!h.strategy)h.strategy=s.strategy;});if(!Number.isFinite(s.walletStart))s.walletStart=100000;if(!Number.isFinite(s.wallet)){const net=(s.history||[]).reduce((sum,h)=>sum+(h.outcomes||[]).reduce((v,o)=>v+(o.win?1:-1)*Number(o.bet||0),0),0);s.wallet=s.walletStart+net;}return s;}}catch(e){}return fresh();}
+function fresh(){return {strategy:'martingale',maxBet:0,walletStart:100000,wallet:100000,enabled:{black:true,red:false,even:false,odd:false,low:false,high:false},sectors:Object.fromEntries(defs.map(d=>[d.id,freshSector(d.initial)])),history:[],sessionId:1};}
+function load(){try{let s=JSON.parse(localStorage.getItem(key));if(s&&s.sectors&&s.enabled){defs.forEach(d=>{const q=s.sectors[d.id];if(q){if(!Number.isFinite(q.cycleProfit))q.cycleProfit=0;if(!Array.isArray(q.labSeq)||!q.labSeq.length)q.labSeq=[1,2,3];}});if(!Number.isFinite(s.maxBet)||s.maxBet<0)s.maxBet=0;if(!Number.isFinite(s.sessionId))s.sessionId=1;(s.history||[]).forEach(h=>{if(!Number.isFinite(h.sessionId))h.sessionId=s.sessionId;if(!h.strategy)h.strategy=s.strategy;});if(!Number.isFinite(s.walletStart))s.walletStart=100000;if(!Number.isFinite(s.wallet)){const net=(s.history||[]).reduce((sum,h)=>sum+(h.outcomes||[]).reduce((v,o)=>v+(o.win?1:-1)*Number(o.bet||0),0),0);s.wallet=s.walletStart+net;}return s;}}catch(e){}return fresh();}
 function save(){localStorage.setItem(key,JSON.stringify(state));}
 function money(n){return Math.round(n).toLocaleString('ko-KR')+' 칩';}
 const fib=[1,1,2,3,5,8,13,21,34,55,89,144,233,377,610,987];
-function amount(id){
- const s=state.sectors[id],base=Number(s.initial)||0,step=Math.max(0,s.step||0);
- switch(state.strategy){
+function rawAmountForSector(s,strategy=state.strategy){
+ const base=Number(s.initial)||0,step=Math.max(0,s.step||0);
+ switch(strategy){
   case 'martingale': return base*Math.pow(2,Math.min(step,20));
   case 'fibonacci': return base*fib[Math.min(step,fib.length-1)];
   case 'dalembert': return base*(step+1);
@@ -227,6 +230,12 @@ function amount(id){
   case 'labouchere': {const seq=Array.isArray(s.labSeq)&&s.labSeq.length?s.labSeq:[1,2,3];return base*(seq.length===1?seq[0]:seq[0]+seq[seq.length-1]);}
   default:return base;
  }
+}
+function resetSectorProgress(s){s.step=0;s.cycleProfit=0;s.labSeq=[1,2,3];}
+function enforceLiveBetCap(s){const cap=Number(state.maxBet)||0;if(cap>0&&rawAmountForSector(s)>cap)resetSectorProgress(s);}
+function amount(id){
+ const s=state.sectors[id],raw=rawAmountForSector(s),cap=Number(state.maxBet)||0;
+ return cap>0&&raw>cap?(Number(s.initial)||0):raw;
 }
 function stageLabel(id){const s=state.sectors[id];if(state.strategy==='labouchere')return `수열 ${s.labSeq.join('-')}`;if(state.strategy==='oscar')return `진행 ${s.step+1}단계`;if(state.strategy==='flat')return '고정 금액';if(state.strategy==='paroli')return `연속 적중 ${s.step}/3`;return `${s.step+1}단계`;}
 function advanceStrategy(s,win,bet){
@@ -244,6 +253,7 @@ function advanceStrategy(s,win,bet){
     break;
   }
  }
+ enforceLiveBetCap(s);
 }
 function isWin(id,n){const x=Number(n);if(!Number.isInteger(x)||x<1||x>36)return false;switch(id){case'black':return !redNums.has(x);case'red':return redNums.has(x);case'even':return x%2===0;case'odd':return x%2===1;case'low':return x>=1&&x<=18;case'high':return x>=19&&x<=36;}return false;}
 function strategyDescription(v){return ({
@@ -261,7 +271,7 @@ function renderSettings(){
  box.innerHTML=`<div class="sectorhead"><input type="checkbox" id="en-${d.id}" ${state.enabled[d.id]?'checked':''}><label for="en-${d.id}" style="color:var(--text)">${d.name}</label></div><small>${d.desc}</small><label for="amt-${d.id}">초기 가상 배팅액 (칩)</label><input type="number" min="1" step="100" id="amt-${d.id}" value="${s.initial}">`;
  el.appendChild(box);
  box.querySelector('input[type=checkbox]').addEventListener('change',e=>{state.enabled[d.id]=e.target.checked;save();renderStatus();});
- box.querySelector('input[type=number]').addEventListener('change',e=>{const v=Math.max(1,Number(e.target.value)||1);s.initial=v;e.target.value=v;if(s.plays===0)s.step=0;save();renderStatus();});
+ box.querySelector('input[type=number]').addEventListener('change',e=>{let v=Math.max(1,Number(e.target.value)||1);const cap=Number(state.maxBet)||0;if(cap>0&&v>cap){alert(`초기 배팅액은 설정한 상한 ${money(cap)}을 초과할 수 없습니다.`);v=Math.min(cap,Math.max(1,Number(s.initial)||1));}s.initial=v;e.target.value=v;if(s.plays===0)s.step=0;enforceLiveBetCap(s);save();renderStatus();});
  });
 }
 function renderPad(){const el=document.getElementById('numberPad');el.innerHTML='';
@@ -441,7 +451,7 @@ function validState(s){
  return s.history.every(validHistoryEntry);
 }
 function recordSignature(h){return JSON.stringify([String(h.number),Number(h.time),h.strategy,Number(h.sessionId||1),Number(h.totalStake||0),Number(h.walletDelta||0),(h.outcomes||[]).map(o=>[o.id,Number(o.bet),!!o.win,Number(o.next||0)])]);}
-function restoreJson(file){const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);const candidate=parsed&&parsed.app==='roulette-manager'?parsed.state:parsed;if(!validState(candidate))throw new Error('백업 파일의 설정 또는 기록 데이터가 올바르지 않습니다. 파일을 변경하지 않고 복원을 중단했습니다.');if(!confirm(`백업 파일의 ${candidate.history.length}회 기록으로 현재 앱 데이터를 교체할까요? 복원 직전에 현재 데이터도 자동 백업됩니다.`))return;const safety={app:'roulette-manager',formatVersion:1,exportedAt:new Date().toISOString(),state};downloadBlob(JSON.stringify(safety,null,2),'application/json;charset=utf-8',`roulette-safety-before-restore-${stamp()}.json`);state=JSON.parse(JSON.stringify(candidate));defs.forEach(d=>{if(!Number.isFinite(state.sectors[d.id].cycleProfit))state.sectors[d.id].cycleProfit=0;if(!Array.isArray(state.sectors[d.id].labSeq)||!state.sectors[d.id].labSeq.length)state.sectors[d.id].labSeq=[1,2,3];});save();syncAfterDataLoad();document.getElementById('dataStatus').textContent=`백업 복원 완료 · ${state.history.length}회 기록 · 복원 전 안전 백업도 다운로드됨`;}catch(e){alert('백업 복원 실패: '+e.message);} };reader.onerror=()=>alert('파일을 읽지 못했습니다.');reader.readAsText(file,'utf-8');}
+function restoreJson(file){const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);const candidate=parsed&&parsed.app==='roulette-manager'?parsed.state:parsed;if(!validState(candidate))throw new Error('백업 파일의 설정 또는 기록 데이터가 올바르지 않습니다. 파일을 변경하지 않고 복원을 중단했습니다.');if(!confirm(`백업 파일의 ${candidate.history.length}회 기록으로 현재 앱 데이터를 교체할까요? 복원 직전에 현재 데이터도 자동 백업됩니다.`))return;const safety={app:'roulette-manager',formatVersion:1,exportedAt:new Date().toISOString(),state};downloadBlob(JSON.stringify(safety,null,2),'application/json;charset=utf-8',`roulette-safety-before-restore-${stamp()}.json`);state=JSON.parse(JSON.stringify(candidate));if(!Number.isFinite(state.maxBet)||state.maxBet<0)state.maxBet=0;defs.forEach(d=>{if(!Number.isFinite(state.sectors[d.id].cycleProfit))state.sectors[d.id].cycleProfit=0;if(!Array.isArray(state.sectors[d.id].labSeq)||!state.sectors[d.id].labSeq.length)state.sectors[d.id].labSeq=[1,2,3];});save();syncAfterDataLoad();document.getElementById('dataStatus').textContent=`백업 복원 완료 · ${state.history.length}회 기록 · 복원 전 안전 백업도 다운로드됨`;}catch(e){alert('백업 복원 실패: '+e.message);} };reader.onerror=()=>alert('파일을 읽지 못했습니다.');reader.readAsText(file,'utf-8');}
 function parseCsv(text){const rows=[];let row=[],field='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){field+='"';i++;}else if(c==='"')quoted=false;else field+=c;}else if(c==='"'){if(field.length)throw new Error('CSV 따옴표 위치가 올바르지 않습니다.');quoted=true;}else if(c===','){row.push(field);field='';}else if(c==='\n'){row.push(field.replace(/\r$/,''));rows.push(row);row=[];field='';}else field+=c;}if(quoted)throw new Error('CSV 따옴표가 닫히지 않았습니다.');if(field.length||row.length){row.push(field.replace(/\r$/,''));rows.push(row);}return rows.filter(r=>r.some(v=>v!==''));}
 let pendingCsvImport=null;
 function importCsv(file){const reader=new FileReader();reader.onload=()=>{try{const rows=parseCsv(String(reader.result).replace(/^\ufeff/,''));if(!rows.length)throw new Error('CSV 파일에 데이터가 없습니다.');const headers=rows.shift().map(x=>x.trim());const required=['time_iso','number','strategy','session_id','total_stake','wallet_delta','outcomes_json'];if(new Set(headers).size!==headers.length||!required.every(x=>headers.includes(x)))throw new Error('필수 열이 없거나 열 이름이 중복되었습니다.');const ix=Object.fromEntries(headers.map((h,i)=>[h,i]));const imported=[],errors=[];rows.forEach((r,i)=>{try{if(r.length!==headers.length)throw new Error('열 개수가 맞지 않음');const number=String(r[ix.number]);const time=Date.parse(r[ix.time_iso]);const strategy=r[ix.strategy];const sessionId=Number(r[ix.session_id]);const totalStake=Number(r[ix.total_stake]);const walletDelta=Number(r[ix.wallet_delta]);const outcomes=JSON.parse(r[ix.outcomes_json]||'[]');const entry={number,time,strategy,sessionId,totalStake,walletDelta,outcomes};if(!validHistoryEntry(entry))throw new Error('숫자·시간·전략·회차·금액·섹터 결과 중 유효하지 않은 값이 있음');imported.push(entry);}catch(err){errors.push(`CSV ${i+2}행: ${err.message}`);}});
@@ -506,9 +516,9 @@ function optimizeBacktest(){
 }
 function saveBacktest(){const data=window.latestBacktest;if(!data){alert('먼저 백테스트를 실행하세요.');return;}const list=getSavedBacktests();list.unshift(data);localStorage.setItem(btSavedKey,JSON.stringify(list.slice(0,30)));refreshSavedBacktestSelect();document.getElementById('savedBacktestStatus').textContent='백테스트 결과를 이 브라우저에 저장했습니다. 최대 30개까지 보관합니다.';}
 function loadBacktest(){const i=Number(document.getElementById('btSavedSelect').value);if(!Number.isInteger(i)||document.getElementById('btSavedSelect').value===''){alert('불러올 저장 결과를 선택하세요.');return;}const data=getSavedBacktests()[i];if(!data)return;window.latestBacktest=data;document.getElementById('btBase').value=data.base;document.getElementById('btBankroll').value=data.bankroll;document.getElementById('btWindow').value=data.windowSize;document.getElementById('btStrategy').value=data.selected;document.getElementById('btCap').value=data.cap||0;document.getElementById('btStopLoss').value=data.stopLoss||0;const rows=data.results.map(r=>`<tr><td><strong>${r.name}</strong></td><td class="${r.net>=0?'win':'loss'}">${Math.round(r.net).toLocaleString('ko-KR')}</td><td>${r.played}회${r.stopped?'*':''}</td><td>${r.rate.toFixed(1)}%</td><td>${Math.round(r.totalStake).toLocaleString('ko-KR')}</td><td>${Math.round(r.maxDD).toLocaleString('ko-KR')}</td><td>${r.maxLose}회</td></tr>`).join('');document.getElementById('backtestSummary').innerHTML=`<div class="row"><strong>저장된 백테스트</strong><b>${data.historyCount}회 기록</b></div><div class="muted">저장 시각 ${new Date(data.createdAt).toLocaleString('ko-KR')}</div>`;document.getElementById('backtestTable').innerHTML=`<table class="backtest-table"><thead><tr><th>전략</th><th>최종 손익</th><th>실행</th><th>적중률</th><th>누적 배팅</th><th>최대 낙폭</th><th>연속 손실</th></tr></thead><tbody>${rows}</tbody></table>`;drawBacktestChart(data.results,data.selected);document.getElementById('savedBacktestStatus').textContent='저장 결과를 불러왔습니다. 원본 플레이 기록은 변경하지 않았습니다.';}
-function exportBacktestCsv(){const data=window.latestBacktest;if(!data){alert('먼저 백테스트를 실행하거나 저장 결과를 불러오세요.');return;}const header=['strategy','name','start','end','net','roi_percent','total_stake','played','wins','decisions','hit_rate_percent','max_drawdown','max_consecutive_losing_rounds','stopped','bet_cap','stop_loss'];const rows=data.results.map(r=>[r.strategy,r.name,r.start,r.end,r.net,r.roi,r.totalStake,r.played,r.wins,r.decisions,r.rate,r.maxDD,r.maxLose,r.stopped,r.cap,r.stopLoss]);downloadBlob('\ufeff'+[header,...rows].map(row=>row.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8',`roulette-backtest-v11-${stamp()}.csv`);document.getElementById('savedBacktestStatus').textContent='백테스트 결과 CSV 내보내기를 완료했습니다.';}
+function exportBacktestCsv(){const data=window.latestBacktest;if(!data){alert('먼저 백테스트를 실행하거나 저장 결과를 불러오세요.');return;}const header=['strategy','name','start','end','net','roi_percent','total_stake','played','wins','decisions','hit_rate_percent','max_drawdown','max_consecutive_losing_rounds','stopped','bet_cap','stop_loss'];const rows=data.results.map(r=>[r.strategy,r.name,r.start,r.end,r.net,r.roi,r.totalStake,r.played,r.wins,r.decisions,r.rate,r.maxDD,r.maxLose,r.stopped,r.cap,r.stopLoss]);downloadBlob('\ufeff'+[header,...rows].map(row=>row.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8',`roulette-backtest-v12-${stamp()}.csv`);document.getElementById('savedBacktestStatus').textContent='백테스트 결과 CSV 내보내기를 완료했습니다.';}
 document.getElementById('optimizeBacktest').onclick=optimizeBacktest;document.getElementById('saveBacktest').onclick=saveBacktest;document.getElementById('loadBacktest').onclick=loadBacktest;document.getElementById('exportBacktestCsv').onclick=exportBacktestCsv;refreshSavedBacktestSelect();
-function syncAfterDataLoad(){selected=null;document.getElementById('strategy').value=state.strategy;document.getElementById('chosen').textContent='선택 없음';document.getElementById('recordBtn').disabled=true;document.getElementById('lastResult').hidden=true;document.getElementById('strategyNote').textContent=strategyDescription(state.strategy);renderSettings();renderPad();renderStatus();renderHistory();}
+function syncAfterDataLoad(){selected=null;document.getElementById('strategy').value=state.strategy;document.getElementById('liveBetCap').value=Number(state.maxBet)||0;defs.forEach(d=>enforceLiveBetCap(state.sectors[d.id]));document.getElementById('chosen').textContent='선택 없음';document.getElementById('recordBtn').disabled=true;document.getElementById('lastResult').hidden=true;document.getElementById('strategyNote').textContent=strategyDescription(state.strategy);renderSettings();renderPad();renderStatus();renderHistory();}
 document.getElementById('runBacktest').onclick=runBacktest;
 document.getElementById('exportJsonBtn').onclick=exportJson;
 document.getElementById('exportCsvBtn').onclick=exportCsv;
@@ -516,6 +526,15 @@ document.getElementById('importJsonBtn').onclick=()=>document.getElementById('im
 document.getElementById('importCsvBtn').onclick=()=>document.getElementById('importCsvFile').click();
 document.getElementById('importFile').addEventListener('change',e=>{if(e.target.files[0])restoreJson(e.target.files[0]);e.target.value='';});
 document.getElementById('importCsvFile').addEventListener('change',e=>{if(e.target.files[0])importCsv(e.target.files[0]);e.target.value='';});
+
+const liveCapInput=document.getElementById('liveBetCap');
+liveCapInput.value=Number(state.maxBet)||0;
+liveCapInput.addEventListener('change',()=>{
+ const value=Math.max(0,Math.floor(Number(liveCapInput.value)||0));
+ const minInitial=Math.max(...defs.map(d=>Number(state.sectors[d.id]?.initial)||d.initial));
+ if(value>0&&value<minInitial){alert(`상한은 각 섹터의 초기 배팅액 이상으로 설정해야 합니다. 현재 가장 큰 초기 배팅액: ${money(minInitial)}.`);liveCapInput.value=Number(state.maxBet)||0;return;}
+ state.maxBet=value;defs.forEach(d=>enforceLiveBetCap(state.sectors[d.id]));save();liveCapInput.value=value;renderStatus();
+});
 
 document.getElementById('strategy').value=state.strategy;
 document.getElementById('strategyNote').textContent=strategyDescription(state.strategy);
@@ -525,7 +544,7 @@ document.getElementById('spinBtn').onclick=()=>{if(document.getElementById('spin
 document.getElementById('rechargeBtn').onclick=()=>{state.walletStart+=100000;state.wallet+=100000;save();renderWallet();document.getElementById('spinStatus').textContent='가상 칩 100,000개를 충전했습니다.';};
 document.getElementById('walletResetBtn').onclick=()=>{if(!confirm('가상 칩 잔액을 초기 잔액 100,000 칩으로 되돌릴까요? 누적 기록은 유지됩니다.'))return;state.walletStart=100000-state.history.reduce((sum,h)=>sum+(Number.isFinite(h.walletDelta)?h.walletDelta:(h.outcomes||[]).reduce((v,o)=>v+(o.win?1:-1)*Number(o.bet||0),0)),0);state.wallet=100000;save();renderWallet();};
 document.getElementById('undoBtn').onclick=()=>{if(!state.history.length)return;if(!confirm('마지막 숫자 기록을 취소할까요?'))return;state.history.pop();replay();};
-document.getElementById('resetBtn').onclick=()=>{if(!confirm('모든 설정과 기록을 초기화할까요?'))return;state=fresh();selected=null;document.getElementById('strategy').value=state.strategy;document.getElementById('chosen').textContent='선택 없음';document.getElementById('recordBtn').disabled=true;document.getElementById('lastResult').hidden=true;save();document.getElementById('frequencyWindow').addEventListener('change',renderWheelFrequency);
+document.getElementById('resetBtn').onclick=()=>{if(!confirm('모든 설정과 기록을 초기화할까요?'))return;state=fresh();selected=null;document.getElementById('strategy').value=state.strategy;document.getElementById('liveBetCap').value=0;document.getElementById('chosen').textContent='선택 없음';document.getElementById('recordBtn').disabled=true;document.getElementById('lastResult').hidden=true;save();document.getElementById('frequencyWindow').addEventListener('change',renderWheelFrequency);
 document.getElementById('trendNumber').addEventListener('change',renderNumberTrend);
 document.getElementById('flowWindow').addEventListener('change',renderIntegratedAnalysis);
 renderSettings();renderPad();renderStatus();renderHistory();};
