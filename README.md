@@ -30,3 +30,8 @@
 ## v4 additions
 - Strategy changes preserve prior result records; each strategy selection starts a new practice session. Strategy performance is summarized across saved records.
 - Number frequency is displayed on an American roulette wheel layout (0, 00, 1–36) with count labels and frequency intensity.
+
+## v5 additions
+- Added a bottom-5 ranking for the least frequently recorded roulette numbers.
+- Numbers with zero appearances are included when there is at least one recorded result; ties are ordered by the wheel layout for a stable five-number display.
+- Updated the service-worker cache name to v5 so browsers fetch the new app files.
