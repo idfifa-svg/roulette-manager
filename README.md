@@ -25,3 +25,8 @@
 - 앱의 기록은 브라우저 `localStorage`에 저장됩니다. 브라우저 데이터 삭제, 앱 제거, 기기 변경 전에 백업이 필요합니다.
 - PWA 설치와 서비스 워커는 HTTPS 환경에서 동작합니다.
 - 본 패키지는 Google Play 정책 또는 한국의 게임물 등급분류 적합성을 보장하지 않습니다. 출시 전 해당 기관에 실제 기능을 제시해 확인해야 합니다.
+
+
+## v4 additions
+- Strategy changes preserve prior result records; each strategy selection starts a new practice session. Strategy performance is summarized across saved records.
+- Number frequency is displayed on an American roulette wheel layout (0, 00, 1–36) with count labels and frequency intensity.
