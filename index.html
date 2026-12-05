@@ -102,7 +102,17 @@ if ("serviceWorker" in navigator) {
   </section>
 
   <section class="panel">
-    <div class="row"><h2 style="margin:0">5. 숫자 및 결과 기록</h2><span class="muted" id="count">0회</span></div>
+    <div class="row"><h2 style="margin:0">5. 시뮬레이션 통계 및 분석</h2><span class="muted" id="statsStrategy">현재 전략</span></div>
+    <div class="cards" id="summaryStats" style="margin-top:12px"></div>
+    <h2 style="margin:16px 0 10px">섹터별 성과</h2>
+    <div id="sectorStats" class="history"></div>
+    <h2 style="margin:16px 0 10px">회차별 최고·최저 손익</h2>
+    <div id="extremeStats" class="resultbox"></div>
+    <p class="note" style="margin-top:10px">적중률은 전체 섹터 판정 건수 중 적중 건수의 비율입니다. 누적 가상 배팅액은 각 회차에서 활성화된 섹터의 배팅액 합계이며, 손익은 앱의 기존 섹터별 계산 기준을 따릅니다.</p>
+  </section>
+
+  <section class="panel">
+    <div class="row"><h2 style="margin:0">6. 숫자 및 결과 기록</h2><span class="muted" id="count">0회</span></div>
     <div class="history" id="history" style="margin-top:12px"></div>
     <div class="actions"><button class="ghost" id="undoBtn">마지막 기록 취소</button><button class="danger" id="resetBtn">전체 초기화</button></div>
   </section>
@@ -181,7 +191,7 @@ function renderPad(){const el=document.getElementById('numberPad');el.innerHTML=
  nums.forEach(n=>{const b=document.createElement('button');b.className='num '+(n==='0'||n==='00'?'green':redNums.has(Number(n))?'red':'black');b.textContent=n;b.classList.toggle('selected',selected===n);b.onclick=()=>{selected=n;document.getElementById('chosen').textContent=n;document.getElementById('recordBtn').disabled=false;renderPad();};el.appendChild(b);});
 }
 function renderWallet(){document.getElementById('walletBalance').textContent=money(state.wallet);}
-function renderStatus(){renderWallet();const el=document.getElementById('statusCards');el.innerHTML='';
+function renderStatus(){renderWallet();renderStats();const el=document.getElementById('statusCards');el.innerHTML='';
  const totalNet=defs.reduce((sum,d)=>sum+(Number(state.sectors[d.id]?.net)||0),0);
  const totalEl=document.getElementById('totalProfit');
  totalEl.innerHTML=`<div class="row"><strong>전체 섹터 가상 손익 합계</strong><strong class="${totalNet>=0?'win':'loss'}">${totalNet>0?'+':''}${money(totalNet)}</strong></div><div class="muted" style="margin-top:5px">6개 섹터의 누적 손익 합산 · 현재 선택하지 않은 섹터의 과거 손익도 포함</div>`;
@@ -190,6 +200,33 @@ function renderStatus(){renderWallet();const el=document.getElementById('statusC
  active.forEach(d=>{const s=state.sectors[d.id],card=document.createElement('div');card.className='card';
  const netClass=s.net>=0?'win':'loss';card.innerHTML=`<div class="row"><span class="name">${d.name}</span><span class="muted">${stageLabel(d.id)}</span></div><div class="amount">${money(amount(d.id))}</div><div class="muted">다음 가상 배팅액</div><div style="margin-top:9px" class="${netClass}">누적 손익 ${s.net>0?'+':''}${money(s.net)}</div><div class="muted">적중 ${s.wins} · 실패 ${s.losses}</div>`;
  el.appendChild(card);});
+}
+function renderStats(){
+ const history=Array.isArray(state.history)?state.history:[];
+ const outcomes=history.flatMap(h=>Array.isArray(h.outcomes)?h.outcomes:[]);
+ const rounds=history.length, decisions=outcomes.length;
+ const wins=outcomes.filter(o=>o.win).length, losses=decisions-wins;
+ const hitRate=decisions?wins/decisions*100:0;
+ const totalStake=history.reduce((sum,h)=>sum+(Number(h.totalStake)||0),0);
+ const totalNet=history.reduce((sum,h)=>sum+(Number.isFinite(h.walletDelta)?h.walletDelta:(h.outcomes||[]).reduce((v,o)=>v+(o.win?1:-1)*Number(o.bet||0),0)),0);
+ const summary=[
+  ['플레이 횟수',`${rounds.toLocaleString('ko-KR')}회`],
+  ['전체 적중률',`${hitRate.toFixed(1)}%`,`${wins} 적중 · ${losses} 실패`],
+  ['누적 가상 배팅액',money(totalStake)],
+  ['누적 가상 손익',`${totalNet>0?'+':''}${money(totalNet)}`,`${state.strategy==='martingale'?'마틴게일':state.strategy==='fibonacci'?'피보나치':state.strategy==='dalembert'?'달랑베르':state.strategy==='paroli'?'파롤리':state.strategy==='oscar'?'오스카 그라인드':state.strategy==='flat'?'플랫 베팅':'라부셰르'} 기준`]
+ ];
+ document.getElementById('statsStrategy').textContent='현재 전략 기준';
+ document.getElementById('summaryStats').innerHTML=summary.map((v,i)=>`<div class="card"><div class="muted">${v[0]}</div><div class="amount ${i===3?(totalNet>=0?'win':'loss'):''}" style="font-size:20px">${v[1]}</div>${v[2]?`<div class="muted">${v[2]}</div>`:''}</div>`).join('');
+ const sectorEl=document.getElementById('sectorStats');
+ sectorEl.innerHTML=defs.map(d=>{
+  const list=outcomes.filter(o=>o.id===d.id),sw=list.filter(o=>o.win).length,sl=list.length-sw;
+  const net=list.reduce((v,o)=>v+(o.win?1:-1)*Number(o.bet||0),0),rate=list.length?sw/list.length*100:0;
+  return `<div class="entry"><div class="row"><strong>${d.name}</strong><b class="${net>=0?'win':'loss'}">${net>0?'+':''}${money(net)}</b></div><div class="muted" style="margin-top:5px">${list.length}회 판정 · 적중률 ${rate.toFixed(1)}% · 적중 ${sw} · 실패 ${sl}</div></div>`;
+ }).join('');
+ if(!rounds){document.getElementById('extremeStats').innerHTML='<span class="muted">기록이 쌓이면 회차별 최고 수익과 최대 손실이 표시됩니다.</span>';return;}
+ const ranked=history.map((h,i)=>({round:i+1,number:h.number,delta:Number.isFinite(h.walletDelta)?h.walletDelta:(h.outcomes||[]).reduce((v,o)=>v+(o.win?1:-1)*Number(o.bet||0),0)}));
+ const best=ranked.reduce((a,b)=>b.delta>a.delta?b:a),worst=ranked.reduce((a,b)=>b.delta<a.delta?b:a);
+ document.getElementById('extremeStats').innerHTML=`<div class="row"><span>최고 수익 · ${best.round}회차 (${best.number})</span><b class="win">${best.delta>0?'+':''}${money(best.delta)}</b></div><div class="row" style="margin-top:10px"><span>최대 손실 · ${worst.round}회차 (${worst.number})</span><b class="${worst.delta>=0?'win':'loss'}">${worst.delta>0?'+':''}${money(worst.delta)}</b></div>`;
 }
 function renderHistory(){const el=document.getElementById('history');el.innerHTML='';document.getElementById('count').textContent=state.history.length+'회';
  if(!state.history.length){el.innerHTML='<div class="muted">아직 기록이 없습니다.</div>';return;}
