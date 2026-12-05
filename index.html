@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<title>룰렛 배팅 매니저</title>
+<title>가상 룰렛 전략 시뮬레이터</title>
 <style>
 :root{--bg:#0b1220;--panel:#151f30;--panel2:#1d2a3d;--line:#2b3a50;--text:#f3f6fb;--muted:#a8b4c5;--green:#24b47e;--red:#e05260;--gold:#e9b949}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
@@ -55,8 +55,13 @@ if ("serviceWorker" in navigator) {
 </head>
 <body>
 <main>
-  <h1>🎯 룰렛 배팅 매니저</h1>
-  <div class="sub">미국식 룰렛 · 섹터별 독립 금액 관리</div>
+  <h1>🎯 가상 룰렛 전략 시뮬레이터</h1>
+  <div class="sub">미국식 룰렛 · 가상 칩으로 플레이하고 전략을 연습하는 시뮬레이터</div>
+  <section class="panel">
+    <div class="row"><h2 style="margin:0">가상 칩 잔액</h2><strong id="walletBalance" class="amount" style="margin:0">100,000 칩</strong></div>
+    <div class="muted" style="margin-top:5px">현금 가치가 없는 연습용 칩입니다.</div>
+    <div class="actions"><button class="ghost" id="rechargeBtn">가상 칩 100,000 충전</button><button class="ghost" id="walletResetBtn">잔액 초기화</button></div>
+  </section>
 
   <section class="panel">
     <h2>1. 배팅 전략</h2>
@@ -74,16 +79,19 @@ if ("serviceWorker" in navigator) {
   </section>
 
   <section class="panel">
-    <h2>2. 배팅 섹터 및 초기 금액</h2>
+    <h2>2. 연습 섹터 및 초기 가상 금액</h2>
     <div class="grid" id="sectorSettings"></div>
     <p class="note">선택한 섹터만 배팅 대상으로 관리합니다. 각 섹터의 초기 금액과 진행 단계는 서로 독립적입니다. 여러 섹터가 동시에 적중하거나 서로 다른 결과가 나올 수 있습니다.</p>
   </section>
 
   <section class="panel">
-    <h2>3. 룰렛 결과 입력</h2>
-    <div class="row"><span class="muted">결과 숫자를 선택하세요</span><strong id="chosen">선택 없음</strong></div>
+    <h2>3. 가상 룰렛 플레이</h2>
+    <div class="row"><span class="muted">자동 회전 또는 결과 직접 입력</span><strong id="chosen">선택 없음</strong></div>
+    <button class="primary" id="spinBtn">🎡 가상 룰렛 자동 회전</button>
+    <div class="muted" id="spinStatus" style="margin-top:7px">미국식 룰렛 38개 숫자(0, 00, 1~36) 중 하나를 무작위로 생성합니다.</div>
+    <div class="muted" style="margin-top:12px">또는 아래 숫자를 직접 선택하세요.</div>
     <div class="numbergrid" id="numberPad" style="margin-top:10px"></div>
-    <button class="primary" id="recordBtn" disabled>결과 기록 및 다음 금액 계산</button>
+    <button class="primary" id="recordBtn" disabled>선택 결과 기록 및 다음 금액 계산</button>
     <div class="resultbox" id="lastResult" hidden></div>
   </section>
 
@@ -98,7 +106,7 @@ if ("serviceWorker" in navigator) {
     <div class="history" id="history" style="margin-top:12px"></div>
     <div class="actions"><button class="ghost" id="undoBtn">마지막 기록 취소</button><button class="danger" id="resetBtn">전체 초기화</button></div>
   </section>
-  <p class="note">참고: 0과 00은 빨강·검정·홀수·짝수·저수·고수 어느 쪽에도 속하지 않으므로, 선택한 모든 일반 섹터에서 패배로 처리됩니다. 룰렛은 무작위 게임이며 배팅 전략이 당첨 확률을 높여주지는 않습니다. 실제 금액을 걸기 전 계산 결과를 확인하세요.</p>
+  <p class="note">안내: 본 앱은 실제 금전 거래가 없는 가상 룰렛 시뮬레이션 및 전략 연습 도구입니다. 가상 칩은 현금 가치가 없으며 환전·출금·양도가 불가능합니다. 0과 00은 모든 일반 섹터에서 실패로 처리됩니다. 룰렛은 무작위 확률 게임이며 어떤 전략도 당첨 확률을 높여주지 않습니다.</p>
 </main>
 <script>
 const defs=[
@@ -114,10 +122,10 @@ const key='rouletteManagerV1';
 let state=load();
 let selected=null;
 function freshSector(initial=1000){return {initial,step:0,net:0,plays:0,wins:0,losses:0,cycleProfit:0,labSeq:[1,2,3]};}
-function fresh(){return {strategy:'martingale',enabled:{black:true,red:false,even:false,odd:false,low:false,high:false},sectors:Object.fromEntries(defs.map(d=>[d.id,freshSector(d.initial)])),history:[]};}
-function load(){try{let s=JSON.parse(localStorage.getItem(key));if(s&&s.sectors&&s.enabled){defs.forEach(d=>{const q=s.sectors[d.id];if(q){if(!Number.isFinite(q.cycleProfit))q.cycleProfit=0;if(!Array.isArray(q.labSeq)||!q.labSeq.length)q.labSeq=[1,2,3];}});return s;}}catch(e){}return fresh();}
+function fresh(){return {strategy:'martingale',walletStart:100000,wallet:100000,enabled:{black:true,red:false,even:false,odd:false,low:false,high:false},sectors:Object.fromEntries(defs.map(d=>[d.id,freshSector(d.initial)])),history:[]};}
+function load(){try{let s=JSON.parse(localStorage.getItem(key));if(s&&s.sectors&&s.enabled){defs.forEach(d=>{const q=s.sectors[d.id];if(q){if(!Number.isFinite(q.cycleProfit))q.cycleProfit=0;if(!Array.isArray(q.labSeq)||!q.labSeq.length)q.labSeq=[1,2,3];}});if(!Number.isFinite(s.walletStart))s.walletStart=100000;if(!Number.isFinite(s.wallet)){const net=(s.history||[]).reduce((sum,h)=>sum+(h.outcomes||[]).reduce((v,o)=>v+(o.win?1:-1)*Number(o.bet||0),0),0);s.wallet=s.walletStart+net;}return s;}}catch(e){}return fresh();}
 function save(){localStorage.setItem(key,JSON.stringify(state));}
-function money(n){return Math.round(n).toLocaleString('ko-KR')+'원';}
+function money(n){return Math.round(n).toLocaleString('ko-KR')+' 칩';}
 const fib=[1,1,2,3,5,8,13,21,34,55,89,144,233,377,610,987];
 function amount(id){
  const s=state.sectors[id],base=Number(s.initial)||0,step=Math.max(0,s.step||0);
@@ -162,7 +170,7 @@ function strategyDescription(v){return ({
 function renderSettings(){
  const el=document.getElementById('sectorSettings');el.innerHTML='';
  defs.forEach(d=>{const s=state.sectors[d.id];const box=document.createElement('div');box.className='sector';
- box.innerHTML=`<div class="sectorhead"><input type="checkbox" id="en-${d.id}" ${state.enabled[d.id]?'checked':''}><label for="en-${d.id}" style="color:var(--text)">${d.name}</label></div><small>${d.desc}</small><label for="amt-${d.id}">초기 배팅 금액 (원)</label><input type="number" min="1" step="100" id="amt-${d.id}" value="${s.initial}">`;
+ box.innerHTML=`<div class="sectorhead"><input type="checkbox" id="en-${d.id}" ${state.enabled[d.id]?'checked':''}><label for="en-${d.id}" style="color:var(--text)">${d.name}</label></div><small>${d.desc}</small><label for="amt-${d.id}">초기 가상 배팅액 (칩)</label><input type="number" min="1" step="100" id="amt-${d.id}" value="${s.initial}">`;
  el.appendChild(box);
  box.querySelector('input[type=checkbox]').addEventListener('change',e=>{state.enabled[d.id]=e.target.checked;save();renderStatus();});
  box.querySelector('input[type=number]').addEventListener('change',e=>{const v=Math.max(1,Number(e.target.value)||1);s.initial=v;e.target.value=v;if(s.plays===0)s.step=0;save();renderStatus();});
@@ -172,14 +180,15 @@ function renderPad(){const el=document.getElementById('numberPad');el.innerHTML=
  const nums=['0','00',...Array.from({length:36},(_,i)=>String(i+1))];
  nums.forEach(n=>{const b=document.createElement('button');b.className='num '+(n==='0'||n==='00'?'green':redNums.has(Number(n))?'red':'black');b.textContent=n;b.classList.toggle('selected',selected===n);b.onclick=()=>{selected=n;document.getElementById('chosen').textContent=n;document.getElementById('recordBtn').disabled=false;renderPad();};el.appendChild(b);});
 }
-function renderStatus(){const el=document.getElementById('statusCards');el.innerHTML='';
+function renderWallet(){document.getElementById('walletBalance').textContent=money(state.wallet);}
+function renderStatus(){renderWallet();const el=document.getElementById('statusCards');el.innerHTML='';
  const totalNet=defs.reduce((sum,d)=>sum+(Number(state.sectors[d.id]?.net)||0),0);
  const totalEl=document.getElementById('totalProfit');
- totalEl.innerHTML=`<div class="row"><strong>전체 섹터 수익 합계</strong><strong class="${totalNet>=0?'win':'loss'}">${totalNet>0?'+':''}${money(totalNet)}</strong></div><div class="muted" style="margin-top:5px">6개 섹터의 누적 손익 합산 · 현재 선택하지 않은 섹터의 과거 손익도 포함</div>`;
+ totalEl.innerHTML=`<div class="row"><strong>전체 섹터 가상 손익 합계</strong><strong class="${totalNet>=0?'win':'loss'}">${totalNet>0?'+':''}${money(totalNet)}</strong></div><div class="muted" style="margin-top:5px">6개 섹터의 누적 손익 합산 · 현재 선택하지 않은 섹터의 과거 손익도 포함</div>`;
  let active=defs.filter(d=>state.enabled[d.id]);
  if(!active.length){el.innerHTML='<div class="muted">선택된 섹터가 없습니다. 위에서 배팅 섹터를 선택하세요.</div>';return;}
  active.forEach(d=>{const s=state.sectors[d.id],card=document.createElement('div');card.className='card';
- const netClass=s.net>=0?'win':'loss';card.innerHTML=`<div class="row"><span class="name">${d.name}</span><span class="muted">${stageLabel(d.id)}</span></div><div class="amount">${money(amount(d.id))}</div><div class="muted">다음 배팅 금액</div><div style="margin-top:9px" class="${netClass}">누적 손익 ${s.net>0?'+':''}${money(s.net)}</div><div class="muted">적중 ${s.wins} · 실패 ${s.losses}</div>`;
+ const netClass=s.net>=0?'win':'loss';card.innerHTML=`<div class="row"><span class="name">${d.name}</span><span class="muted">${stageLabel(d.id)}</span></div><div class="amount">${money(amount(d.id))}</div><div class="muted">다음 가상 배팅액</div><div style="margin-top:9px" class="${netClass}">누적 손익 ${s.net>0?'+':''}${money(s.net)}</div><div class="muted">적중 ${s.wins} · 실패 ${s.losses}</div>`;
  el.appendChild(card);});
 }
 function renderHistory(){const el=document.getElementById('history');el.innerHTML='';document.getElementById('count').textContent=state.history.length+'회';
@@ -187,16 +196,26 @@ function renderHistory(){const el=document.getElementById('history');el.innerHTM
  [...state.history].reverse().forEach(h=>{const div=document.createElement('div');div.className='entry';const outcomes=h.outcomes.map(o=>`${o.name} <b class="${o.win?'win':'loss'}">${o.win?'적중':'실패'}</b> (${money(o.bet)})`).join(' · ');
  div.innerHTML=`<strong>${h.number}</strong><span class="muted">${new Date(h.time).toLocaleString('ko-KR')}</span><div style="margin-top:5px">${outcomes||'기록 당시 선택된 섹터 없음'}</div>`;el.appendChild(div);});
 }
-function record(){if(selected===null)return;const n=selected,outs=[];
- defs.filter(d=>state.enabled[d.id]).forEach(d=>{const s=state.sectors[d.id],bet=amount(d.id),win=isWin(d.id,n);s.plays++;if(win){s.wins++;s.net+=bet;}else{s.losses++;s.net-=bet;}advanceStrategy(s,win,bet);outs.push({id:d.id,name:d.name,bet,win,next:amount(d.id)});});
- state.history.push({number:n,time:Date.now(),strategy:state.strategy,outcomes:outs});save();selected=null;document.getElementById('chosen').textContent='선택 없음';document.getElementById('recordBtn').disabled=true;renderPad();renderStatus();renderHistory();
- const r=document.getElementById('lastResult');r.hidden=false;r.innerHTML=`<b>입력 숫자 ${n} 기록 완료</b><div style="margin-top:8px">${outs.map(o=>`${o.name}: <b class="${o.win?'win':'loss'}">${o.win?'적중':'실패'}</b> → 다음 ${money(o.next)}`).join('<br>')||'활성화된 섹터가 없어 배팅 결과를 계산하지 않았습니다.'}</div>`;
+function record(){
+ if(selected===null)return;const n=selected,outs=[];const active=defs.filter(d=>state.enabled[d.id]);
+ const totalStake=active.reduce((sum,d)=>sum+amount(d.id),0);
+ if(totalStake>state.wallet){alert(`가상 칩이 부족합니다. 필요한 칩: ${money(totalStake)} / 보유 칩: ${money(state.wallet)}. 칩을 충전하거나 배팅액을 조정하세요.`);return;}
+ let walletDelta=0;
+ active.forEach(d=>{const s=state.sectors[d.id],bet=amount(d.id),win=isWin(d.id,n);s.plays++;if(win){s.wins++;s.net+=bet;walletDelta+=bet;}else{s.losses++;s.net-=bet;walletDelta-=bet;}advanceStrategy(s,win,bet);outs.push({id:d.id,name:d.name,bet,win,next:amount(d.id)});});
+ state.wallet+=walletDelta;state.history.push({number:n,time:Date.now(),strategy:state.strategy,outcomes:outs,totalStake,walletDelta});save();selected=null;
+ document.getElementById('chosen').textContent='선택 없음';document.getElementById('recordBtn').disabled=true;document.getElementById('spinBtn').disabled=false;
+ document.getElementById('spinStatus').textContent='결과가 기록되었습니다. 다시 회전하거나 숫자를 직접 선택할 수 있습니다.';
+ renderPad();renderStatus();renderHistory();const r=document.getElementById('lastResult');r.hidden=false;
+ r.innerHTML=`<b>가상 결과 ${n} 기록 완료</b><div style="margin-top:8px">${outs.map(o=>`${o.name}: <b class="${o.win?'win':'loss'}">${o.win?'적중':'실패'}</b> → 다음 ${money(o.next)}`).join('<br>')||'활성화된 섹터가 없어 가상 손익을 계산하지 않았습니다.'}<div style="margin-top:8px">이번 회차 가상 손익: <b class="${walletDelta>=0?'win':'loss'}">${walletDelta>0?'+':''}${money(walletDelta)}</b></div></div>`;
 }
-function replay(){const old=state.history.slice(),initials=Object.fromEntries(defs.map(d=>[d.id,state.sectors[d.id].initial]));state.sectors=Object.fromEntries(defs.map(d=>[d.id,freshSector(initials[d.id])]));old.forEach(h=>h.outcomes.forEach(o=>{const s=state.sectors[o.id];s.plays++;if(o.win){s.wins++;s.net+=o.bet;}else{s.losses++;s.net-=o.bet;}advanceStrategy(s,o.win,o.bet);}));save();renderStatus();renderHistory();document.getElementById('lastResult').hidden=true;}
+function replay(){const old=state.history.slice(),initials=Object.fromEntries(defs.map(d=>[d.id,state.sectors[d.id].initial]));state.sectors=Object.fromEntries(defs.map(d=>[d.id,freshSector(initials[d.id])]));state.wallet=state.walletStart;old.forEach(h=>{state.wallet+=(Number.isFinite(h.walletDelta)?h.walletDelta:(h.outcomes||[]).reduce((v,o)=>v+(o.win?1:-1)*Number(o.bet||0),0));(h.outcomes||[]).forEach(o=>{const s=state.sectors[o.id];s.plays++;if(o.win){s.wins++;s.net+=o.bet;}else{s.losses++;s.net-=o.bet;}advanceStrategy(s,o.win,o.bet);});});save();renderStatus();renderHistory();document.getElementById('lastResult').hidden=true;}
 document.getElementById('strategy').value=state.strategy;
 document.getElementById('strategyNote').textContent=strategyDescription(state.strategy);
 document.getElementById('strategy').addEventListener('change',e=>{const initials=Object.fromEntries(defs.map(d=>[d.id,state.sectors[d.id].initial]));state.strategy=e.target.value;state.sectors=Object.fromEntries(defs.map(d=>[d.id,freshSector(initials[d.id])]));state.history=[];save();renderSettings();renderStatus();renderHistory();document.getElementById('lastResult').hidden=true;document.getElementById('strategyNote').textContent=strategyDescription(state.strategy);});
 document.getElementById('recordBtn').onclick=record;
+document.getElementById('spinBtn').onclick=()=>{if(document.getElementById('spinBtn').disabled)return;const active=defs.filter(d=>state.enabled[d.id]),stake=active.reduce((sum,d)=>sum+amount(d.id),0);if(stake>state.wallet){alert(`가상 칩이 부족합니다. 필요한 칩: ${money(stake)} / 보유 칩: ${money(state.wallet)}.`);return;}document.getElementById('spinBtn').disabled=true;document.getElementById('recordBtn').disabled=true;document.getElementById('spinStatus').textContent='룰렛이 회전하고 있습니다…';const outcomes=['0','00',...Array.from({length:36},(_,i)=>String(i+1))];const result=outcomes[Math.floor(Math.random()*outcomes.length)];const chosen=document.getElementById('chosen');let ticks=0;const ticker=setInterval(()=>{chosen.textContent=outcomes[Math.floor(Math.random()*outcomes.length)];ticks++;if(ticks>=18){clearInterval(ticker);selected=result;chosen.textContent=result;renderPad();document.getElementById('recordBtn').disabled=false;document.getElementById('spinStatus').textContent='결과가 생성되었습니다. 아래 버튼을 눌러 가상 결과를 기록하세요.';document.getElementById('spinBtn').disabled=false;}},90);};
+document.getElementById('rechargeBtn').onclick=()=>{state.walletStart+=100000;state.wallet+=100000;save();renderWallet();document.getElementById('spinStatus').textContent='가상 칩 100,000개를 충전했습니다.';};
+document.getElementById('walletResetBtn').onclick=()=>{if(!confirm('가상 칩 잔액을 초기 잔액 100,000 칩으로 되돌릴까요? 누적 기록은 유지됩니다.'))return;state.walletStart=100000-state.history.reduce((sum,h)=>sum+(Number.isFinite(h.walletDelta)?h.walletDelta:(h.outcomes||[]).reduce((v,o)=>v+(o.win?1:-1)*Number(o.bet||0),0)),0);state.wallet=100000;save();renderWallet();};
 document.getElementById('undoBtn').onclick=()=>{if(!state.history.length)return;if(!confirm('마지막 숫자 기록을 취소할까요?'))return;state.history.pop();replay();};
 document.getElementById('resetBtn').onclick=()=>{if(!confirm('모든 설정과 기록을 초기화할까요?'))return;state=fresh();selected=null;document.getElementById('strategy').value=state.strategy;document.getElementById('chosen').textContent='선택 없음';document.getElementById('recordBtn').disabled=true;document.getElementById('lastResult').hidden=true;save();renderSettings();renderPad();renderStatus();renderHistory();};
 renderSettings();renderPad();renderStatus();renderHistory();
