@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<title>가상 룰렛 전략 시뮬레이터 v20</title>
+<title>가상 룰렛 전략 시뮬레이터 v21</title>
 <style>
 :root{--bg:#0b1220;--panel:#151f30;--panel2:#1d2a3d;--line:#2b3a50;--text:#f3f6fb;--muted:#a8b4c5;--green:#24b47e;--red:#e05260;--gold:#e9b949}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
@@ -57,7 +57,7 @@ if ("serviceWorker" in navigator) {
 </head>
 <body>
 <main>
-  <h1>🎯 가상 룰렛 전략 시뮬레이터 <span class="muted">v20</span></h1>
+  <h1>🎯 가상 룰렛 전략 시뮬레이터 <span class="muted">v21</span></h1>
   <div class="sub">미국식 룰렛 · 가상 칩으로 플레이하고 전략을 연습하는 시뮬레이터</div>
   <section class="panel">
     <div class="row"><h2 style="margin:0">가상 칩 잔액</h2><strong id="walletBalance" class="amount" style="margin:0">100,000 칩</strong></div>
@@ -179,7 +179,7 @@ if ("serviceWorker" in navigator) {
   <section class="panel">
     <div class="row">
   <section class="panel" id="autoOpsPanel">
-    <h2>v20. 적응형 전략 자동 운용 시스템</h2>
+    <h2>v21. 적응형 전략 자동 운용 시스템</h2>
     <p class="note">기존 플레이 기록과 분리된 가상 실험 공간입니다. 과거 기록 기반 자동 전략 교체, 성과 기반 자금 재배분, 손실 한도 중단 및 변경 이력을 제공합니다. 미래 결과 예측 기능은 아닙니다.</p>
     <div class="backtest-controls">
       <label>운용 성향
@@ -850,8 +850,8 @@ const opsNames={martingale:'마틴게일',fibonacci:'피보나치',dalembert:'�
 const opsSectors={red:'빨강',black:'검정',even:'짝수',odd:'홀수',low:'저수',high:'고수'};
 const opsFib=[1,1,2,3,5,8,13,21,34,55,89,144,233,377,610,987];
 function opsFreshAgent(strategy,sector,allocation,initial,allocatedBalance){return {strategy,sector,allocation,initial,step:0,cycleProfit:0,labSeq:[1,2,3],net:0,plays:0,wins:0,losses:0,balance:Math.round(allocatedBalance),peakNet:0,maxDrawdown:0};}
-function opsFresh(){const bankroll=Math.max(100,Number(document.getElementById('opsBankroll')?.value)||100000),a=Math.min(99,Math.max(1,Number(document.getElementById('opsAllocA')?.value)||50)),cap=Math.max(0,Number(document.getElementById('opsCap')?.value)||0),baseA=Math.max(1,Math.floor(bankroll*a/100/100)),baseB=Math.max(1,Math.floor(bankroll*(100-a)/100/100));return {version:20,active:true,paused:false,settings:{alertDD:Number(document.getElementById('opsAlertDD')?.value)||10000,alertStreak:Number(document.getElementById('opsAlertStreak')?.value)||5,reevalEvery:Number(document.getElementById('opsReevalEvery')?.value)||10,autoSwitch:document.getElementById('opsAutoSwitch')?.value==='on',autoAllocate:document.getElementById('opsAutoAllocate')?.value==='on',stopLoss:Math.max(0,Number(document.getElementById('opsStopLoss')?.value)||0)},lastReeval:0,changeLog:[],bankroll,balance:bankroll,peakBalance:bankroll,maxDrawdown:0,cap,agents:[opsFreshAgent(document.getElementById('opsStrategyA')?.value||'martingale',document.getElementById('opsSectorA')?.value||'red',a,cap>0?Math.min(cap,baseA):baseA,bankroll*a/100),opsFreshAgent(document.getElementById('opsStrategyB')?.value||'dalembert',document.getElementById('opsSectorB')?.value||'black',100-a,cap>0?Math.min(cap,baseB):baseB,bankroll*(100-a)/100)],history:[]};}
-function opsLoad(){try{const x=JSON.parse(localStorage.getItem(opsKey));if(x&&(x.version===18||x.version===19||x.version===20)&&Array.isArray(x.agents)&&Array.isArray(x.history)){x.version=20;x.settings={alertDD:10000,alertStreak:5,reevalEvery:10,autoSwitch:false,autoAllocate:false,stopLoss:20000,...(x.settings||{})};x.changeLog=Array.isArray(x.changeLog)?x.changeLog:[];x.lastReeval=x.lastReeval||0;x.agents.forEach(a=>{a.lossStreak=a.lossStreak||0;a.winStreak=a.winStreak||0;});return x;}}catch(e){}return null;}
+function opsFresh(){const bankroll=Math.max(100,Number(document.getElementById('opsBankroll')?.value)||100000),a=Math.min(99,Math.max(1,Number(document.getElementById('opsAllocA')?.value)||50)),cap=Math.max(0,Number(document.getElementById('opsCap')?.value)||0),baseA=Math.max(1,Math.floor(bankroll*a/100/100)),baseB=Math.max(1,Math.floor(bankroll*(100-a)/100/100));return {version:21,active:true,paused:false,settings:{alertDD:Number(document.getElementById('opsAlertDD')?.value)||10000,alertStreak:Number(document.getElementById('opsAlertStreak')?.value)||5,reevalEvery:Number(document.getElementById('opsReevalEvery')?.value)||10,autoSwitch:document.getElementById('opsAutoSwitch')?.value==='on',autoAllocate:document.getElementById('opsAutoAllocate')?.value==='on',stopLoss:Math.max(0,Number(document.getElementById('opsStopLoss')?.value)||0)},lastReeval:0,changeLog:[],bankroll,balance:bankroll,peakBalance:bankroll,maxDrawdown:0,cap,agents:[opsFreshAgent(document.getElementById('opsStrategyA')?.value||'martingale',document.getElementById('opsSectorA')?.value||'red',a,cap>0?Math.min(cap,baseA):baseA,bankroll*a/100),opsFreshAgent(document.getElementById('opsStrategyB')?.value||'dalembert',document.getElementById('opsSectorB')?.value||'black',100-a,cap>0?Math.min(cap,baseB):baseB,bankroll*(100-a)/100)],history:[]};}
+function opsLoad(){try{const x=JSON.parse(localStorage.getItem(opsKey));if(x&&(x.version===18||x.version===19||x.version===20||x.version===21)&&Array.isArray(x.agents)&&Array.isArray(x.history)){x.version=21;x.settings={alertDD:10000,alertStreak:5,reevalEvery:10,autoSwitch:false,autoAllocate:false,stopLoss:20000,...(x.settings||{})};x.changeLog=Array.isArray(x.changeLog)?x.changeLog:[];x.lastReeval=x.lastReeval||0;x.agents.forEach(a=>{a.lossStreak=a.lossStreak||0;a.winStreak=a.winStreak||0;});return x;}}catch(e){}return null;}
 let opsState=opsLoad();
 function opsSave(){if(opsState)localStorage.setItem(opsKey,JSON.stringify(opsState));}
 function opsStake(a){let v=a.initial,st=Math.max(0,a.step||0);switch(a.strategy){case'martingale':v*=2**Math.min(st,20);break;case'fibonacci':v*=opsFib[Math.min(st,opsFib.length-1)];break;case'dalembert':case'oscar':v*=st+1;break;case'paroli':v*=2**Math.min(st,2);break;case'labouchere':{let q=a.labSeq?.length?a.labSeq:[1,2,3];v*=q.length===1?q[0]:q[0]+q[q.length-1];break;}}if(opsState.cap>0&&v>opsState.cap)return a.initial;return Math.max(1,Math.floor(v));}
@@ -884,7 +884,7 @@ function opsReevaluate(manual=true){
  const rankText=rank.slice(0,3).map((r,i)=>`${i+1}위 ${opsNames[r.strategy]} (누적 ${r.net>=0?'+':''}${r.net.toLocaleString('ko-KR')}칩 · 최대 낙폭 ${r.dd.toLocaleString('ko-KR')}칩)`).join('<br>');
  const cfg=opsState.settings||{};
  if(cfg.autoSwitch&&rank.length){opsState.agents.forEach((a,i)=>{const best=rank.find(r=>r.strategy!==opsState.agents[1-i].strategy)||rank.find(r=>r.strategy!==a.strategy);if(best&&best.strategy!==a.strategy&&best.net>0){const old=a.strategy;a.strategy=best.strategy;a.step=0;a.cycleProfit=0;a.labSeq=[1,2,3];const msg=`전략 ${i?'B':'A'}: ${opsNames[old]} → ${opsNames[best.strategy]} (과거 기록 순위 기준)`;events.push(msg);opsState.changeLog.push({time:Date.now(),type:'전략 교체',message:msg});}});}
- if(cfg.autoAllocate&&opsState.agents.length===2){const deltas=opsState.agents.map((a,i)=>recent.reduce((n,h)=>{const d=h.details[i];return n+(d&&!d.skipped?(d.win?d.bet:-d.bet):0);},0));const weights=deltas.map(x=>Math.max(1,x+Math.abs(Math.min(...deltas))+1));let pct=Math.round(weights[0]/(weights[0]+weights[1])*100);pct=Math.max(20,Math.min(80,pct));const totalBalance=opsState.agents.reduce((n,a)=>n+a.balance,0);opsState.agents[0].balance=Math.round(totalBalance*pct/100);opsState.agents[1].balance=totalBalance-opsState.agents[0].balance;opsState.agents[0].allocation=pct;opsState.agents[1].allocation=100-pct;const msg=`최근 손익 기준 자금 재배분: A ${pct}% / B ${100-pct}%`;events.push(msg);opsState.changeLog.push({time:Date.now(),type:'자금 재배분',message:msg});opsState.balance=totalBalance;}
+ if(cfg.autoAllocate&&opsState.agents.length===2){const deltas=opsState.agents.map((a,i)=>recent.reduce((n,h)=>{const d=h.details[i];return n+(d&&!d.skipped?(d.win?d.bet:-d.bet):0);},0));const weights=deltas.map(x=>Math.max(1,x+Math.abs(Math.min(...deltas))+1));let pct=Math.round(weights[0]/(weights[0]+weights[1])*100);pct=Math.max(20,Math.min(80,pct));const totalBalance=opsState.agents.reduce((n,a)=>n+a.balance,0);opsState.agents[0].balance=Math.round(totalBalance*pct/100);opsState.agents[1].balance=totalBalance-opsState.agents[0].balance;opsState.agents[0].allocation=pct;opsState.agents[1].allocation=100-pct;opsState.agents.forEach(a=>{const rawBase=Math.max(1,Math.floor(a.balance/100));a.initial=opsState.cap>0?Math.min(opsState.cap,rawBase):rawBase;});const msg=`최근 손익 기준 자금 재배분: A ${pct}% / B ${100-pct}% · 기준 배팅 A ${opsState.agents[0].initial}칩 / B ${opsState.agents[1].initial}칩`;events.push(msg);opsState.changeLog.push({time:Date.now(),type:'자금 재배분',message:msg});opsState.balance=totalBalance;}
  box.innerHTML=`<b>운용 성과 재평가 · ${new Date().toLocaleString('ko-KR')}</b><div>${advice||'평가할 기록이 없습니다.'}</div><div style="margin-top:8px"><b>기존 플레이 기록 기반 전략 참고 순위</b><br>${rankText||'비교할 기록이 없습니다.'}</div><div style="margin-top:8px"><b>이번 조정</b><br>${events.join('<br>')||'자동 조정 없음 (설정이 꺼져 있거나 교체 조건에 해당하지 않음)'}</div><div class="muted" style="margin-top:6px">전략 교체는 과거 플레이 기록의 순위를 이용하며, 자금 재배분은 최근 운용 구간 손익을 이용합니다. 이는 과거 데이터 기반 규칙일 뿐 다음 결과의 확률이나 수익을 예측하지 않습니다.</div>`;
  opsState.lastReeval=total;opsSave();opsRender();
 }
