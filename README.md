@@ -1,3 +1,10 @@
+# v34 — wheel rules audit
+
+- Shared sector predicate for automatic operation and live play.
+- Backtest derives outcomes from recorded numbers when available; original history is preserved.
+- European input warning excludes 00.
+- Cap semantics remain different between live and backtest; not yet unified.
+
 # 가상 룰렛 전략 시뮬레이터 v22
 
 ## v22 수정 사항
