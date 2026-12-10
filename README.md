@@ -1,3 +1,7 @@
+# v35 — data safety and simulation allocation
+
+Wheel-specific backup filenames; 20 MiB import limit; JSON restore persists before replacing live state; Monte Carlo skips unused curve allocations. Existing storage keys and strategy rules unchanged. Browser/device testing pending.
+
 # v34 — wheel rules audit
 
 - Shared sector predicate for automatic operation and live play.
