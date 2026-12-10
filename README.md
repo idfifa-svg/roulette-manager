@@ -32,3 +32,6 @@
 
 ## v28
 홈 대시보드, 누적 손익 그래프, 최대 낙폭, 최근 결과, 빠른 메뉴, 데스크톱 탭, 설치 이름 수정. 기존 저장 키 유지.
+
+## v29
+Six primary tabs, play/analysis/research subnavigation; existing storage keys unchanged.
