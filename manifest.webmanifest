@@ -1,15 +1,15 @@
 {
   "id": "./",
-  "name": "가상 룰렛 전략 시뮬레이터 v31",
-  "short_name": "룰렛 v31",
+  "name": "Roulette Strategy Lab v33",
+  "short_name": "Roulette v33",
   "description": "가상 칩 룰렛 플레이, 전략 분석 및 학습·검증 및 롤링 검증 기반 백테스트 시뮬레이터",
   "lang": "ko-KR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b1220",
-  "theme_color": "#101827",
+  "background_color": "#09121f",
+  "theme_color": "#101b2b",
   "icons": [
     {
       "src": "./icons/icon-192.png",

@@ -33,5 +33,9 @@
 ## v28
 홈 대시보드, 누적 손익 그래프, 최대 낙폭, 최근 결과, 빠른 메뉴, 데스크톱 탭, 설치 이름 수정. 기존 저장 키 유지.
 
-## v31
+## v32
 Six primary tabs, play/analysis/research subnavigation; existing storage keys unchanged.
+
+
+## v33
+Visual theme, responsive navigation labels, focus states and card styling. Existing calculation and storage logic retained. Browser/device testing pending.
