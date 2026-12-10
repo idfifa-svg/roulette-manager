@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<title>가상 룰렛 전략 시뮬레이터 v25</title>
+<title>가상 룰렛 전략 시뮬레이터 v28</title>
 <style>
 :root{--bg:#0b1220;--panel:#151f30;--panel2:#1d2a3d;--line:#2b3a50;--text:#f3f6fb;--muted:#a8b4c5;--green:#24b47e;--red:#e05260;--gold:#e9b949}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
@@ -38,7 +38,7 @@ button:disabled{opacity:.35;cursor:not-allowed}.primary{background:var(--green);
 .analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.backtest-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0}.backtest-table{width:100%;border-collapse:collapse;font-size:12px}.backtest-table th,.backtest-table td{padding:8px 5px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.backtest-table th:first-child,.backtest-table td:first-child{text-align:left}.backtest-table-wrap{overflow-x:auto}.backtest-chart{width:100%;height:auto;display:block;max-width:600px;margin:10px auto}@media(max-width:520px){.backtest-controls{grid-template-columns:1fr 1fr}}.analysis-card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px}.analysis-card strong{display:block;margin-bottom:5px}.analysis-row{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px solid var(--line)}.analysis-row:last-child{border-bottom:0}.analysis-controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}.analysis-controls select{margin-top:5px}.trend-svg{display:block;width:100%;height:auto;max-width:560px;margin:8px auto 0}
 @media(max-width:390px){.numbergrid{grid-template-columns:repeat(5,1fr)}.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
 
-/* v25 purpose-based mobile navigation */
+/* v28 purpose-based mobile navigation */
 .mobile-page{display:contents}
 .mobile-bottom-nav{display:none}
 .sector-mobile-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
@@ -74,6 +74,8 @@ button:disabled{opacity:.35;cursor:not-allowed}.primary{background:var(--green);
 
 :root{--bg:#080f19;--panel:#111e2c;--panel2:#192a3b;--line:#304356;--text:#edf5fc;--muted:#a9bed0;--green:#42d9ae;--gold:#eac57c}
 body{background:radial-gradient(ellipse at top,#173448 0, var(--bg) 430px);min-height:100vh} main{max-width:960px} .panel{box-shadow:0 8px 24px #0002;border-radius:18px} button{min-height:44px} button:focus-visible{outline:2px solid var(--gold);outline-offset:2px} .mobile-page{display:none}.mobile-page.active{display:block}.mobile-bottom-nav{position:fixed;z-index:999;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#101d2b;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:2px}.mobile-bottom-nav button{background:transparent;color:var(--muted);font-size:11px;padding:5px 1px;display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap}.mobile-bottom-nav button.active{background:#244357;color:#fff}.nav-icon{font-size:18px}body{padding-bottom:90px} .premium-head{display:flex;justify-content:space-between;align-items:center;margin:8px 0 16px;font-size:12px;color:var(--muted);letter-spacing:1px}.premium-head b{color:var(--green)}.dash-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dash-metrics .amount{font-size:19px;overflow-wrap:anywhere}.dash-chart{width:100%;height:auto;display:block}.dash-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dash-quick button{background:#244357}.dash-quick button:first-child{background:var(--green);color:#071d18}.dash-recent{display:flex;flex-wrap:wrap;gap:6px}.dash-recent span{min-width:34px;padding:8px;text-align:center;border-radius:8px;background:#263449}.dash-recent .r{background:#a72d40}.dash-recent .g{background:#167653} [hidden]{display:none!important} @media(max-width:390px){.mobile-bottom-nav button{font-size:9px}.dash-metrics .amount{font-size:17px}}
+
+.spin-stage{position:relative;width:min(100%,340px);margin:18px auto;text-align:center}.spin-stage svg{width:100%;display:block;filter:drop-shadow(0 8px 12px #0008)}.spin-disc{transform-origin:180px 180px}.spin-pointer{position:absolute;top:0;left:50%;transform:translateX(-50%);color:#f8d477;font-size:28px;line-height:1;z-index:1}.spin-result{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:32px;font-weight:800;color:white;pointer-events:none}
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -94,7 +96,7 @@ if ("serviceWorker" in navigator) {
 </head>
 <body>
 <main>
-  <h1>🎯 가상 룰렛 전략 시뮬레이터 <span class="muted">v25</span></h1>
+  <h1>🎯 가상 룰렛 전략 시뮬레이터 <span class="muted">v28</span></h1>
   <div class="sub">미국식 룰렛 · 가상 칩으로 플레이하고 전략을 연습하는 시뮬레이터</div>
   <section class="panel">
     <div class="row"><h2 style="margin:0">가상 칩 잔액</h2><strong id="walletBalance" class="amount" style="margin:0">100,000 칩</strong></div>
@@ -129,7 +131,7 @@ if ("serviceWorker" in navigator) {
   <section class="panel">
     <h2>3. 가상 룰렛 플레이</h2>
     <div class="row"><span class="muted">자동 회전 또는 결과 직접 입력</span><strong id="chosen">선택 없음</strong></div>
-    <button class="primary" id="spinBtn">🎡 가상 룰렛 자동 회전</button>
+    <div class="spin-stage"><div class="spin-pointer" aria-hidden="true">▼</div><svg viewBox="0 0 360 360" aria-label="미국식 룰렛 원판"><g id="spinDisc" class="spin-disc"></g></svg><div class="spin-result" id="spinResult" aria-live="polite">–</div></div><button class="primary" id="spinBtn">🎡 가상 룰렛 자동 회전</button>
     <div class="muted" id="spinStatus" style="margin-top:7px">미국식 룰렛 38개 숫자(0, 00, 1~36) 중 하나를 무작위로 생성합니다.</div>
     <div class="muted" style="margin-top:12px">또는 아래 숫자를 직접 선택하세요.</div>
     <div class="numbergrid" id="numberPad" style="margin-top:10px"></div>
@@ -207,7 +209,7 @@ if ("serviceWorker" in navigator) {
     </div>
     <div class="resultbox" id="backtestSummary" style="margin-top:12px"><span class="muted">백테스트 실행 버튼을 눌러 전략별 결과를 계산하세요.</span></div>
     <div class="backtest-table-wrap" id="backtestTable" style="margin-top:10px"></div>
-    <div id="backtestChart"></div>
+    <div id="backtestChart"></div><div id="riskV27" style="margin-top:16px"></div>
     <div id="walkForwardResults" class="resultbox" style="margin-top:10px"><span class="muted">롤링 검증 실행을 누르면 반복 검증과 전략 안정성 순위를 계산합니다.</span></div>
     <div id="optimizationResults" class="resultbox" style="margin-top:10px"><span class="muted">전략 최적화 실행을 누르면 수익 중심·안정성 중심·균형형 결과를 비교합니다.</span></div>
     <div class="resultbox" id="portfolioResults" style="margin-top:10px"><strong>v18 전략 포트폴리오 분석</strong><div class="muted" style="margin-top:6px">복수 전략을 가상 자금 계정으로 나누어 운용하고, 단일 전략과 손익·낙폭·변동성을 비교합니다.</div></div>
@@ -318,7 +320,7 @@ const defs=[
 const redNums=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
 const key='rouletteManagerV1';
 let state=load();
-let selected=null;
+let selected=null;let wheelSpinning=false,wheelAngle=0;
 function freshSector(initial=1000){return {initial,step:0,net:0,plays:0,wins:0,losses:0,cycleProfit:0,labSeq:[1,2,3]};}
 function fresh(){return {strategy:'martingale',maxBet:0,walletStart:100000,wallet:100000,enabled:{black:true,red:false,even:false,odd:false,low:false,high:false},sectors:Object.fromEntries(defs.map(d=>[d.id,freshSector(d.initial)])),history:[],sessionId:1};}
 function load(){try{let s=JSON.parse(localStorage.getItem(key));if(s&&s.sectors&&s.enabled){defs.forEach(d=>{const q=s.sectors[d.id];if(q){if(!Number.isFinite(q.cycleProfit))q.cycleProfit=0;if(!Array.isArray(q.labSeq)||!q.labSeq.length)q.labSeq=[1,2,3];}});if(!Number.isFinite(s.maxBet)||s.maxBet<0)s.maxBet=0;if(!Number.isFinite(s.sessionId))s.sessionId=1;(s.history||[]).forEach(h=>{if(!Number.isFinite(h.sessionId))h.sessionId=s.sessionId;if(!h.strategy)h.strategy=s.strategy;});if(!Number.isFinite(s.walletStart))s.walletStart=100000;if(!Number.isFinite(s.wallet)){const net=(s.history||[]).reduce((sum,h)=>sum+(h.outcomes||[]).reduce((v,o)=>v+(o.win?1:-1)*Number(o.bet||0),0),0);s.wallet=s.walletStart+net;}return s;}}catch(e){}return fresh();}
@@ -383,7 +385,7 @@ function renderSettings(){
 }
 function renderPad(){const el=document.getElementById('numberPad');el.innerHTML='';
  const nums=['0','00',...Array.from({length:36},(_,i)=>String(i+1))];
- nums.forEach(n=>{const b=document.createElement('button');b.className='num '+(n==='0'||n==='00'?'green':redNums.has(Number(n))?'red':'black');b.textContent=n;b.classList.toggle('selected',selected===n);b.onclick=()=>{selected=n;document.getElementById('chosen').textContent=n;document.getElementById('recordBtn').disabled=false;renderPad();};el.appendChild(b);});
+ nums.forEach(n=>{const b=document.createElement('button');b.className='num '+(n==='0'||n==='00'?'green':redNums.has(Number(n))?'red':'black');b.textContent=n;b.classList.toggle('selected',selected===n);b.disabled=wheelSpinning;b.onclick=()=>{if(wheelSpinning)return;selected=n;showSpinNumber(n);document.getElementById('chosen').textContent=n;document.getElementById('recordBtn').disabled=false;renderPad();};el.appendChild(b);});
 }
 function renderWallet(){document.getElementById('walletBalance').textContent=money(state.wallet);}
 function renderStatus(){renderWallet();renderStats();const el=document.getElementById('statusCards');el.innerHTML='';
@@ -598,6 +600,7 @@ const btFib=[1,1,2,3,5,8,13,21,34,55,89,144,233,377,610,987];
 function backtestOne(strategy,history,base,bankroll,options={}){
  const cap=Number(options.cap)||0,stopLoss=Number(options.stopLoss)||0;
  const sectors=Object.fromEntries(defs.map(d=>[d.id,{step:0,cycleProfit:0,labSeq:[1,2,3]}]));
+ let capHits=0, fundsBlocked=false;
  let cash=bankroll,peak=bankroll,maxDD=0,maxLose=0,loseRun=0,totalStake=0,wins=0,decisions=0,played=0,stopped=false;
  const curve=[{round:0,value:cash}];
  function nextBet(id){const q=sectors[id],step=Math.max(0,q.step);switch(strategy){case'martingale':return base*Math.pow(2,Math.min(step,20));case'fibonacci':return base*btFib[Math.min(step,btFib.length-1)];case'dalembert':case'oscar':return base*(step+1);case'paroli':return base*Math.pow(2,Math.min(step,2));case'flat':return base;case'labouchere':return base*(q.labSeq.length===1?q.labSeq[0]:q.labSeq[0]+q.labSeq[q.labSeq.length-1]);default:return base;} }
@@ -605,15 +608,30 @@ function backtestOne(strategy,history,base,bankroll,options={}){
  for(let i=0;i<history.length;i++){
   const h=history[i],ids=[...new Set((h.outcomes||[]).map(o=>o.id).filter(id=>defs.some(d=>d.id===id)))];if(!ids.length)continue;
   const bets=ids.map(id=>{const raw=nextBet(id);return {id,bet:cap>0?Math.min(raw,cap):raw,rawBet:raw,win:!!(h.outcomes||[]).find(o=>o.id===id)?.win};});
-  const stake=bets.reduce((a,b)=>a+b.bet,0);if(!Number.isFinite(stake)||stake>cash){stopped=true;break;}
+  const stake=bets.reduce((a,b)=>a+b.bet,0);if(!Number.isFinite(stake)||stake>cash){stopped=true;fundsBlocked=true;break;}
+  capHits+=bets.filter(b=>b.rawBet>b.bet).length;
   let delta=0;bets.forEach(b=>{delta+=b.win?b.bet:-b.bet;advance(b.id,b.win,b.bet);if(b.win)wins++;decisions++;});
   cash+=delta;totalStake+=stake;played++;if(delta<0){loseRun++;maxLose=Math.max(maxLose,loseRun);}else loseRun=0;peak=Math.max(peak,cash);maxDD=Math.max(maxDD,peak-cash);curve.push({round:played,value:cash});
   if(stopLoss>0&&bankroll-cash>=stopLoss){stopped=true;break;}
  }
- return {strategy,name:btStrategyNames[strategy],start:bankroll,end:cash,net:cash-bankroll,roi:totalStake?((cash-bankroll)/totalStake*100):0,totalStake,played,wins,decisions,rate:decisions?wins/decisions*100:0,maxDD,maxLose,stopped,stopLossHit:stopLoss>0&&bankroll-cash>=stopLoss,cap,stopLoss,curve};
+ return {strategy,name:btStrategyNames[strategy],start:bankroll,end:cash,net:cash-bankroll,roi:totalStake?((cash-bankroll)/totalStake*100):0,totalStake,played,wins,decisions,rate:decisions?wins/decisions*100:0,maxDD,maxLose,stopped,stopLossHit:stopLoss>0&&bankroll-cash>=stopLoss,cap,stopLoss,curve,capHits,fundsBlocked};
+}
+function renderRiskV27(results){
+ const el=document.getElementById('riskV27'); if(!el)return;
+ const rows=results.filter(r=>r.played>0||r.fundsBlocked);
+ if(!rows.length){el.innerHTML='';return;}
+ const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+ const maxDD=Math.max(1,...rows.map(r=>r.maxDD));
+ el.innerHTML='<h2>전략별 위험 분석</h2><p class="note">동일 기록을 재생한 가상 실험입니다. 자금 부족은 관측된 중단 여부이며 미래 확률이 아닙니다. 백테스트 상한은 기존 방식대로 금액을 제한합니다.</p>'+rows.map(r=>{
+ const vals=r.curve.map(p=>p.value),d=vals.slice(1).map((v,i)=>v-vals[i]),avg=d.length?d.reduce((a,b)=>a+b,0)/d.length:0,sd=d.length?Math.sqrt(d.reduce((a,b)=>a+(b-avg)**2,0)/d.length):0;
+ let peak=vals[0],pct=0;for(const v of vals){peak=Math.max(peak,v);if(peak>0)pct=Math.max(pct,(peak-v)/peak*100);}
+ const low=vals.reduce((a,b)=>Math.min(a,b),vals[0]);
+ return `<div class="card" style="margin:10px 0"><strong>${r.name}</strong><div class="muted">최대 낙폭 ${fmt(r.maxDD)} 칩 · ${pct.toFixed(1)}%</div><div style="height:9px;background:#29384a;border-radius:6px;margin:8px 0"><div style="height:100%;width:${100*r.maxDD/maxDD}%;background:#e77979;border-radius:6px"></div></div><div class="muted">최장 연속 손실 ${r.maxLose}회 · 회차 손익 표준편차 ${d.length?fmt(sd):'—'} 칩</div><div class="muted">최저 잔액 ${fmt(low)} 칩 · 자금 부족 ${r.fundsBlocked===undefined?'미기록':r.fundsBlocked?'발생':'미발생'}</div><div class="muted">상한 초과 제한 ${r.capHits===undefined?'미기록':r.capHits+'건'} · 손실 기준 중단 ${r.stopLossHit?'발생':'미발생'}</div></div>`;
+ }).join('');
 }
 function drawBacktestChart(results,selected){
- const chosen=selected==='all'?results:results.filter(r=>r.strategy===selected);if(!chosen.length){document.getElementById('backtestChart').innerHTML='';return;}
+ renderRiskV27(results);
+ const chosen=selected==='all'?results:results.filter(r=>r.strategy===selected);if(!chosen.length){document.getElementById('backtestChart').innerHTML='';renderRiskV27([]);return;}
  const maxRounds=Math.max(1,...chosen.map(r=>r.curve.length-1)),allVals=chosen.flatMap(r=>r.curve.map(p=>p.value)),min=Math.min(...allVals),max=Math.max(...allVals),range=Math.max(1,max-min),w=560,h=220,l=54,r=12,t=16,b=30;
  const x=i=>l+i/maxRounds*(w-l-r),y=v=>t+(max-v)/range*(h-t-b);
  let svg=`<svg class="backtest-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="전략별 백테스트 누적 가상 자금 그래프">`;
@@ -629,7 +647,7 @@ function runBacktest(){
  const all=Array.isArray(state.history)?state.history:[],history=windowSize==='all'?all:all.slice(-Number(windowSize));
  const ids=selected==='all'?Object.keys(btStrategyNames):[selected],results=ids.map(id=>backtestOne(id,history,base,bankroll,{cap,stopLoss}));
  window.latestBacktest={createdAt:new Date().toISOString(),base,bankroll,windowSize,selected,cap,stopLoss,historyCount:history.length,results};
- const summary=document.getElementById('backtestSummary');if(!history.length){summary.innerHTML='<span class="muted">백테스트할 기록이 없습니다. 먼저 룰렛 결과를 기록하세요.</span>';document.getElementById('backtestTable').innerHTML='';document.getElementById('backtestChart').innerHTML='';return;}
+ const summary=document.getElementById('backtestSummary');if(!history.length){summary.innerHTML='<span class="muted">백테스트할 기록이 없습니다. 먼저 룰렛 결과를 기록하세요.</span>';document.getElementById('backtestTable').innerHTML='';document.getElementById('backtestChart').innerHTML='';renderRiskV27([]);return;}
  const usable=history.filter(h=>(h.outcomes||[]).some(o=>defs.some(d=>d.id===o.id))).length;
  summary.innerHTML=`<div class="row"><strong>분석 범위</strong><b>${history.length}회 중 섹터 배팅 기록 ${usable}회</b></div><div class="muted" style="margin-top:6px">초기 섹터 배팅액 ${money(base)} · 시작 자금 ${money(bankroll)} · 실제 기록 결과를 전략별로 재적용</div>`;
  const rows=results.map(r=>`<tr><td><strong>${r.name}</strong></td><td class="${r.net>=0?'win':'loss'}">${r.net>0?'+':''}${Math.round(r.net).toLocaleString('ko-KR')}</td><td>${r.played}회${r.stopped?'*':''}</td><td>${r.rate.toFixed(1)}%</td><td>${Math.round(r.totalStake).toLocaleString('ko-KR')}</td><td>${Math.round(r.maxDD).toLocaleString('ko-KR')}</td><td>${r.maxLose}회</td></tr>`).join('');
@@ -872,7 +890,10 @@ document.getElementById('strategy').value=state.strategy;
 document.getElementById('strategyNote').textContent=strategyDescription(state.strategy);
 document.getElementById('strategy').addEventListener('change',e=>{const initials=Object.fromEntries(defs.map(d=>[d.id,state.sectors[d.id].initial]));state.strategy=e.target.value;state.sessionId=(Number(state.sessionId)||0)+1;state.sectors=Object.fromEntries(defs.map(d=>[d.id,freshSector(initials[d.id])]));save();renderSettings();renderStatus();renderHistory();document.getElementById('lastResult').hidden=true;document.getElementById('strategyNote').textContent=strategyDescription(state.strategy);});
 document.getElementById('recordBtn').onclick=record;
-document.getElementById('spinBtn').onclick=()=>{if(document.getElementById('spinBtn').disabled)return;const active=defs.filter(d=>state.enabled[d.id]),stake=active.reduce((sum,d)=>sum+amount(d.id),0);if(stake>state.wallet){alert(`가상 칩이 부족합니다. 필요한 칩: ${money(stake)} / 보유 칩: ${money(state.wallet)}.`);return;}document.getElementById('spinBtn').disabled=true;document.getElementById('recordBtn').disabled=true;document.getElementById('spinStatus').textContent='룰렛이 회전하고 있습니다…';const outcomes=['0','00',...Array.from({length:36},(_,i)=>String(i+1))];const result=outcomes[Math.floor(Math.random()*outcomes.length)];const chosen=document.getElementById('chosen');let ticks=0;const ticker=setInterval(()=>{chosen.textContent=outcomes[Math.floor(Math.random()*outcomes.length)];ticks++;if(ticks>=18){clearInterval(ticker);selected=result;chosen.textContent=result;renderPad();document.getElementById('recordBtn').disabled=false;document.getElementById('spinStatus').textContent='결과가 생성되었습니다. 아래 버튼을 눌러 가상 결과를 기록하세요.';document.getElementById('spinBtn').disabled=false;}},90);};
+function drawSpinWheel(){const step=360/38;const pt=(r,a)=>[180+r*Math.sin(a*Math.PI/180),180-r*Math.cos(a*Math.PI/180)];document.getElementById('spinDisc').innerHTML='<circle cx="180" cy="180" r="178" fill="#b79550"/><circle cx="180" cy="180" r="170" fill="#15202e"/>'+wheelOrder.map((n,i)=>{const a=i*step,p=pt(165,a-step/2),q=pt(165,a+step/2),r=pt(83,a+step/2),t=pt(83,a-step/2),u=pt(138,a);return `<path d="M${p} A165 165 0 0 1 ${q} L${r} A83 83 0 0 0 ${t} Z" fill="${n==='0'||n==='00'?'#187653':redNums.has(Number(n))?'#a92c40':'#172332'}" stroke="#b79550" stroke-width="1"/><text x="${u[0]}" y="${u[1]}" transform="rotate(${a} ${u[0]} ${u[1]})" fill="white" font-size="13" text-anchor="middle" dominant-baseline="central">${n}</text>`}).join('')+'<circle cx="180" cy="180" r="78" fill="#101d2b" stroke="#b79550" stroke-width="3"/>';}
+function showSpinNumber(n){const disc=document.getElementById('spinDisc');const target=(360-wheelOrder.indexOf(n)*360/38)%360;wheelAngle=target;disc.style.transition='none';disc.style.transform=`rotate(${target}deg)`;document.getElementById('spinResult').textContent=n;}
+drawSpinWheel();
+document.getElementById('spinBtn').onclick=()=>{if(wheelSpinning)return;const stake=defs.filter(d=>state.enabled[d.id]).reduce((sum,d)=>sum+amount(d.id),0);if(stake>state.wallet){alert('가상 칩이 부족합니다.');return;}wheelSpinning=true;selected=null;document.getElementById('spinBtn').disabled=true;document.getElementById('recordBtn').disabled=true;renderPad();document.getElementById('spinStatus').textContent='룰렛이 회전하고 있습니다…';document.getElementById('spinResult').textContent='…';const result=wheelOrder[Math.floor(Math.random()*38)],target=(360-wheelOrder.indexOf(result)*360/38)%360;const disc=document.getElementById('spinDisc'),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:2400;wheelAngle+=360*4+(target-wheelAngle%360+360)%360;disc.style.transition=`transform ${duration}ms cubic-bezier(.12,.65,.12,1)`;disc.style.transform=`rotate(${wheelAngle}deg)`;setTimeout(()=>{wheelSpinning=false;selected=result;document.getElementById('chosen').textContent=result;document.getElementById('spinResult').textContent=result;renderPad();document.getElementById('recordBtn').disabled=false;document.getElementById('spinBtn').disabled=false;document.getElementById('spinStatus').textContent='가상 결과가 생성되었습니다. 결과 기록 버튼을 눌러 저장하세요.';},duration+30);};
 document.getElementById('rechargeBtn').onclick=()=>{state.walletStart+=100000;state.wallet+=100000;save();renderWallet();document.getElementById('spinStatus').textContent='가상 칩 100,000개를 충전했습니다.';};
 document.getElementById('walletResetBtn').onclick=()=>{if(!confirm('가상 칩 잔액을 초기 잔액 100,000 칩으로 되돌릴까요? 누적 기록은 유지됩니다.'))return;state.walletStart=100000-state.history.reduce((sum,h)=>sum+(Number.isFinite(h.walletDelta)?h.walletDelta:(h.outcomes||[]).reduce((v,o)=>v+(o.win?1:-1)*Number(o.bet||0),0)),0);state.wallet=100000;save();renderWallet();};
 document.getElementById('undoBtn').onclick=()=>{if(!state.history.length)return;if(!confirm('마지막 숫자 기록을 취소할까요?'))return;state.history.pop();replay();};
@@ -1008,7 +1029,7 @@ renderSettings();renderPad();renderStatus();renderHistory();
   });
   document.body.appendChild(nav);
 
-  const header=document.createElement('div');header.className='premium-head';header.innerHTML='<b>ROULETTE / LAB</b><span>V25 · SIMULATION ONLY</span>';main.prepend(header);
+  const header=document.createElement('div');header.className='premium-head';header.innerHTML='<b>ROULETTE / LAB</b><span>V27 · SIMULATION ONLY</span>';main.prepend(header);
   const dashboard=document.createElement('section');dashboard.className='panel';dashboard.innerHTML=`<h2>연습 대시보드</h2><div class="dash-metrics" id="dashMetrics"></div><h2 style="margin-top:18px">누적 가상 손익 추이</h2><div id="dashChart"></div><h2 style="margin-top:18px">최근 결과</h2><div class="dash-recent" id="dashRecent"></div><p class="note">미국식 룰렛의 일반 1:1 배팅은 이론상 기대 손실률 5.26%입니다. 과거 기록은 다음 결과를 예측하지 않습니다.</p><div class="dash-quick"><button data-go="play">연습 시작</button><button data-go="analysis">결과 분석</button><button data-go="research">전략 검증</button><button data-go="records">기록 관리</button></div>`;pages.home.append(dashboard);
   dashboard.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>nav.querySelector('[data-target="'+b.dataset.go+'"]').click());
   function updateDashboard(){const hs=state.history||[];let net=0,peak=0,dd=0;const vals=[0];let wins=0,count=0;for(const h of hs){const os=h.outcomes||[];count+=os.length;wins+=os.filter(o=>o.win).length;net+=Number.isFinite(h.walletDelta)?h.walletDelta:os.reduce((a,o)=>a+(o.win?1:-1)*Number(o.bet||0),0);vals.push(net);peak=Math.max(peak,net);dd=Math.max(dd,peak-net);}const metrics=[['기록 회차',hs.length.toLocaleString('ko-KR')+'회'],['누적 손익',money(net)],['섹터 적중률',count?(wins/count*100).toFixed(1)+'%':'—'],['최대 낙폭',money(dd)]];document.getElementById('dashMetrics').innerHTML=metrics.map(([a,b])=>`<div class="card"><div class="muted">${a}</div><div class="amount">${b}</div></div>`).join('');const recent=document.getElementById('dashRecent');recent.replaceChildren();hs.slice(-12).reverse().forEach(h=>{const n=String(h.number);const e=document.createElement('span');e.textContent=n;e.className=n==='0'||n==='00'?'g':redNums.has(Number(n))?'r':'';recent.append(e);});if(!hs.length)recent.textContent='아직 기록이 없습니다.';const lo=vals.reduce((a,b)=>Math.min(a,b),0),hi=vals.reduce((a,b)=>Math.max(a,b),0),range=hi-lo||1;const sample=vals.length>300?vals.filter((_,i)=>i%Math.ceil(vals.length/300)===0||i===vals.length-1):vals;const y=v=>110-(v-lo)/range*96;const pts=sample.map((v,i)=>`${8+i*304/Math.max(1,sample.length-1)},${y(v)}`).join(' ');document.getElementById('dashChart').innerHTML=hs.length?`<svg class="dash-chart" viewBox="0 0 320 125" role="img" aria-label="누적 손익 추이"><line x1="8" x2="312" y1="${y(0)}" y2="${y(0)}" stroke="#8296a9" stroke-dasharray="4 4"/><polyline points="${pts}" fill="none" stroke="#42d9ae" stroke-width="2.5" stroke-linejoin="round"/></svg>`:'<p class="note">연습 결과를 기록하면 그래프가 표시됩니다.</p>';}
@@ -1041,5 +1062,18 @@ renderSettings();renderPad();renderStatus();renderHistory();
 })();
 </script>
 
+<script>
+(function(){
+const $=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString('ko-KR');
+let latest=null, running=false, cancelled=false;
+const panel=document.createElement('section');panel.className='panel';panel.innerHTML=`<h2>몬테카를로 가상 위험 실험</h2><p class="note">공정한 미국식 38칸 독립 회전, 단일 빨강 섹터, 7개 전략 동일 난수 비교. 기존 백테스트 규칙(상한 금액 제한)을 사용하며 실제 기록과 잔액은 변경하지 않습니다.</p><div class="backtest-controls"><label>반복 실험<select id="mcRuns"><option>100</option><option selected>1000</option><option>5000</option><option>10000</option></select></label><label>실험당 회전<select id="mcRounds"><option>50</option><option selected>100</option><option>250</option><option>500</option><option>1000</option></select></label><label>시작 자금<input id="mcCash" type="number" value="100000" min="1" max="1000000000"></label><label>기준 금액<input id="mcBase" type="number" value="1000" min="1" max="1000000000"></label><label>금액 상한 (0=없음)<input id="mcCap" type="number" value="0" min="0" max="1000000000"></label></div><div class="actions"><button id="mcRun">가상 실험 실행</button><button id="mcCancel" class="ghost" disabled>중단</button><button id="mcCsv" class="ghost" disabled>CSV 내보내기</button></div><p id="mcStatus" aria-live="polite" class="note"></p><div id="mcResults"></div>`;
+document.querySelector('[data-page="research"]').appendChild(panel);
+const keys=Object.keys(btStrategyNames);
+function summarize(rows,cash){const nets=rows.map(r=>r.net).sort((a,b)=>a-b),n=nets.length,avg=k=>rows.reduce((s,r)=>s+r[k],0)/n,p=f=>100*rows.filter(f).length/n;return {mean:avg('net'),median:(nets[Math.floor((n-1)/2)]+nets[Math.floor(n/2)])/2,min:nets[0],max:nets[n-1],p05:nets[Math.floor((n-1)*.05)],p95:nets[Math.floor((n-1)*.95)],loss:p(r=>r.net<0),zero:p(r=>r.end===0),blocked:p(r=>r.fundsBlocked),dd:avg('maxDD'),streak:Math.max(...rows.map(r=>r.maxLose))};}
+$('mcRun').onclick=async()=>{if(running)return;const runs=Number($('mcRuns').value),rounds=Number($('mcRounds').value),cash=Number($('mcCash').value),base=Number($('mcBase').value),cap=Number($('mcCap').value);if(![cash,base,cap].every(x=>Number.isSafeInteger(x)&&x>=0&&x<=1e9)||!cash||!base){$('mcStatus').textContent='금액은 유효한 정수로 입력하세요.';return;}running=true;cancelled=false;latest=null;$('mcRun').disabled=true;$('mcCancel').disabled=false;$('mcCsv').disabled=true;$('mcResults').replaceChildren();const data=Object.fromEntries(keys.map(k=>[k,[]]));try{for(let i=0;i<runs&&!cancelled;i++){const hist=Array.from({length:rounds},()=>{const x=Math.floor(Math.random()*38);return {outcomes:[{id:'red',win:isWin('red',x===37?'00':String(x))}]};});for(const k of keys){const {curve,...r}=backtestOne(k,hist,base,cash,{cap});data[k].push(r);}if(i%5===0){$('mcStatus').textContent=`실험 ${i+1}/${runs}회`;await new Promise(resolve=>setTimeout(resolve,0));}}if(cancelled){$('mcStatus').textContent='실험 중단 · 부분 결과는 저장하지 않습니다.';return;}latest=keys.map(k=>({strategy:btStrategyNames[k],runs,rounds,cash,base,cap,...summarize(data[k],cash)}));$('mcResults').innerHTML=latest.map(r=>`<div class="card" style="margin:8px 0"><strong>${r.strategy}</strong><p>평균 ${fmt(r.mean)} · 중앙값 ${fmt(r.median)} 칩<br>최소 ${fmt(r.min)} · 최대 ${fmt(r.max)}<br>5~95백분위 ${fmt(r.p05)} ~ ${fmt(r.p95)}</p><p>손실 ${r.loss.toFixed(1)}% · 잔액 0 ${r.zero.toFixed(1)}% · 자금 부족 중단 ${r.blocked.toFixed(1)}%</p><div style="height:8px;background:#29384a;border-radius:5px"><div style="height:8px;background:#e77979;width:${r.loss}%"></div></div><p class="note">평균 최대 낙폭 ${fmt(r.dd)} · 최장 연패 ${r.streak}회</p></div>`).join('');$('mcStatus').textContent=`완료: 전략별 ${runs}회 실험. 표본 추정치이며 미래 성과를 보장하지 않습니다.`;$('mcCsv').disabled=false;}catch(e){$('mcStatus').textContent='실험 오류: '+e.message;}finally{running=false;$('mcRun').disabled=false;$('mcCancel').disabled=true;}};
+$('mcCancel').onclick=()=>{cancelled=true;};$('mcCsv').onclick=()=>{if(!latest)return;const cols=Object.keys(latest[0]);downloadBlob('\ufeff'+[cols.join(','),...latest.map(r=>cols.map(k=>r[k]).join(','))].join('\n'),'text/csv;charset=utf-8','roulette-monte-carlo.csv');};
+})();
+
+</script>
 </body>
 </html>
