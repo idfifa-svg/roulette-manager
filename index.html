@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<title>가상 룰렛 전략 시뮬레이터 v29</title>
+<title>가상 룰렛 전략 시뮬레이터 v30</title>
 <style>
 :root{--bg:#0b1220;--panel:#151f30;--panel2:#1d2a3d;--line:#2b3a50;--text:#f3f6fb;--muted:#a8b4c5;--green:#24b47e;--red:#e05260;--gold:#e9b949}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
@@ -38,7 +38,7 @@ button:disabled{opacity:.35;cursor:not-allowed}.primary{background:var(--green);
 .analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.backtest-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0}.backtest-table{width:100%;border-collapse:collapse;font-size:12px}.backtest-table th,.backtest-table td{padding:8px 5px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.backtest-table th:first-child,.backtest-table td:first-child{text-align:left}.backtest-table-wrap{overflow-x:auto}.backtest-chart{width:100%;height:auto;display:block;max-width:600px;margin:10px auto}@media(max-width:520px){.backtest-controls{grid-template-columns:1fr 1fr}}.analysis-card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px}.analysis-card strong{display:block;margin-bottom:5px}.analysis-row{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px solid var(--line)}.analysis-row:last-child{border-bottom:0}.analysis-controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}.analysis-controls select{margin-top:5px}.trend-svg{display:block;width:100%;height:auto;max-width:560px;margin:8px auto 0}
 @media(max-width:390px){.numbergrid{grid-template-columns:repeat(5,1fr)}.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
 
-/* v29 purpose-based mobile navigation */
+/* v30 purpose-based mobile navigation */
 .mobile-page{display:contents}
 .mobile-bottom-nav{display:none}
 .sector-mobile-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
@@ -98,7 +98,7 @@ if ("serviceWorker" in navigator) {
 </head>
 <body>
 <main>
-  <h1>🎯 가상 룰렛 전략 시뮬레이터 <span class="muted">v29</span></h1>
+  <h1>🎯 가상 룰렛 전략 시뮬레이터 <span class="muted">v30</span></h1>
   <div class="sub">미국식 룰렛 · 가상 칩으로 플레이하고 전략을 연습하는 시뮬레이터</div>
   <section class="panel">
     <div class="row"><h2 style="margin:0">가상 칩 잔액</h2><strong id="walletBalance" class="amount" style="margin:0">100,000 칩</strong></div>
@@ -325,8 +325,8 @@ let state=load();
 let selected=null;let wheelSpinning=false,wheelAngle=0;
 function freshSector(initial=1000){return {initial,step:0,net:0,plays:0,wins:0,losses:0,cycleProfit:0,labSeq:[1,2,3]};}
 function fresh(){return {strategy:'martingale',maxBet:0,walletStart:100000,wallet:100000,enabled:{black:true,red:false,even:false,odd:false,low:false,high:false},sectors:Object.fromEntries(defs.map(d=>[d.id,freshSector(d.initial)])),history:[],sessionId:1};}
-function load(){try{let s=JSON.parse(localStorage.getItem(key));if(s&&s.sectors&&s.enabled){defs.forEach(d=>{const q=s.sectors[d.id];if(q){if(!Number.isFinite(q.cycleProfit))q.cycleProfit=0;if(!Array.isArray(q.labSeq)||!q.labSeq.length)q.labSeq=[1,2,3];}});if(!Number.isFinite(s.maxBet)||s.maxBet<0)s.maxBet=0;if(!Number.isFinite(s.sessionId))s.sessionId=1;(s.history||[]).forEach(h=>{if(!Number.isFinite(h.sessionId))h.sessionId=s.sessionId;if(!h.strategy)h.strategy=s.strategy;});if(!Number.isFinite(s.walletStart))s.walletStart=100000;if(!Number.isFinite(s.wallet)){const net=(s.history||[]).reduce((sum,h)=>sum+(h.outcomes||[]).reduce((v,o)=>v+(o.win?1:-1)*Number(o.bet||0),0),0);s.wallet=s.walletStart+net;}return s;}}catch(e){}return fresh();}
-function save(){localStorage.setItem(key,JSON.stringify(state));}
+function load(){try{let s=JSON.parse(localStorage.getItem(key));if(s&&s.sectors&&s.enabled&&Array.isArray(s.history)&&defs.every(d=>s.sectors[d.id])){defs.forEach(d=>{const q=s.sectors[d.id];if(q){if(!Number.isFinite(q.cycleProfit))q.cycleProfit=0;if(!Array.isArray(q.labSeq)||!q.labSeq.length)q.labSeq=[1,2,3];}});if(!Number.isFinite(s.maxBet)||s.maxBet<0)s.maxBet=0;if(!Number.isFinite(s.sessionId))s.sessionId=1;(s.history||[]).forEach(h=>{if(!Number.isFinite(h.sessionId))h.sessionId=s.sessionId;if(!h.strategy)h.strategy=s.strategy;});if(!Number.isFinite(s.walletStart))s.walletStart=100000;if(!Number.isFinite(s.wallet)){const net=(s.history||[]).reduce((sum,h)=>sum+(h.outcomes||[]).reduce((v,o)=>v+(o.win?1:-1)*Number(o.bet||0),0),0);s.wallet=s.walletStart+net;}return s;}}catch(e){}return fresh();}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch(e){alert("기록을 저장하지 못했습니다. 화면을 닫기 전에 JSON 백업을 내려받으세요.");console.error(e);}}
 function money(n){return Math.round(n).toLocaleString('ko-KR')+' 칩';}
 const fib=[1,1,2,3,5,8,13,21,34,55,89,144,233,377,610,987];
 function rawAmountForSector(s,strategy=state.strategy){
@@ -560,7 +560,7 @@ function renderHistory(){const el=document.getElementById('history');el.innerHTM
  div.innerHTML=`<strong>${h.number}</strong><span class="muted">${new Date(h.time).toLocaleString('ko-KR')}</span><div style="margin-top:5px">${outcomes||'기록 당시 선택된 섹터 없음'}</div>`;el.appendChild(div);});
 }
 function record(){
- if(selected===null)return;const n=selected,outs=[];const active=defs.filter(d=>state.enabled[d.id]);
+ if(wheelSpinning||selected===null)return;const n=selected,outs=[];const active=defs.filter(d=>state.enabled[d.id]);
  const totalStake=active.reduce((sum,d)=>sum+amount(d.id),0);
  if(totalStake>state.wallet){alert(`가상 칩이 부족합니다. 필요한 칩: ${money(totalStake)} / 보유 칩: ${money(state.wallet)}. 칩을 충전하거나 배팅액을 조정하세요.`);return;}
  let walletDelta=0;
@@ -916,7 +916,7 @@ function opsFreshAgent(strategy,sector,allocation,initial,allocatedBalance){retu
 function opsFresh(){const bankroll=Math.max(100,Number(document.getElementById('opsBankroll')?.value)||100000),a=Math.min(99,Math.max(1,Number(document.getElementById('opsAllocA')?.value)||50)),cap=Math.max(0,Number(document.getElementById('opsCap')?.value)||0),baseA=Math.max(1,Math.floor(bankroll*a/100/100)),baseB=Math.max(1,Math.floor(bankroll*(100-a)/100/100));return {version:22,active:true,paused:false,settings:{alertDD:Number(document.getElementById('opsAlertDD')?.value)||10000,alertStreak:Number(document.getElementById('opsAlertStreak')?.value)||5,reevalEvery:Number(document.getElementById('opsReevalEvery')?.value)||10,autoSwitch:document.getElementById('opsAutoSwitch')?.value==='on',autoAllocate:document.getElementById('opsAutoAllocate')?.value==='on',stopLoss:Math.max(0,Number(document.getElementById('opsStopLoss')?.value)||0)},lastReeval:0,changeLog:[],bankroll,balance:bankroll,peakBalance:bankroll,maxDrawdown:0,cap,agents:[opsFreshAgent(document.getElementById('opsStrategyA')?.value||'martingale',document.getElementById('opsSectorA')?.value||'red',a,cap>0?Math.min(cap,baseA):baseA,bankroll*a/100),opsFreshAgent(document.getElementById('opsStrategyB')?.value||'dalembert',document.getElementById('opsSectorB')?.value||'black',100-a,cap>0?Math.min(cap,baseB):baseB,bankroll*(100-a)/100)],history:[]};}
 function opsLoad(){try{const x=JSON.parse(localStorage.getItem(opsKey));if(x&&(x.version===18||x.version===19||x.version===20||x.version===21||x.version===22)&&Array.isArray(x.agents)&&Array.isArray(x.history)){x.version=22;x.settings={alertDD:10000,alertStreak:5,reevalEvery:10,autoSwitch:false,autoAllocate:false,stopLoss:20000,...(x.settings||{})};x.changeLog=Array.isArray(x.changeLog)?x.changeLog:[];x.lastReeval=x.lastReeval||0;x.agents.forEach(a=>{a.lossStreak=a.lossStreak||0;a.winStreak=a.winStreak||0;});return x;}}catch(e){}return null;}
 let opsState=opsLoad();
-function opsSave(){if(opsState)localStorage.setItem(opsKey,JSON.stringify(opsState));}
+function opsSave(){try{if(opsState)localStorage.setItem(opsKey,JSON.stringify(opsState));}catch(e){alert("자동운영 기록 저장 실패. CSV로 기록을 백업하세요.");console.error(e);}}
 function opsStake(a){let v=a.initial,st=Math.max(0,a.step||0);switch(a.strategy){case'martingale':v*=2**Math.min(st,20);break;case'fibonacci':v*=opsFib[Math.min(st,opsFib.length-1)];break;case'dalembert':case'oscar':v*=st+1;break;case'paroli':v*=2**Math.min(st,2);break;case'labouchere':{let q=a.labSeq?.length?a.labSeq:[1,2,3];v*=q.length===1?q[0]:q[0]+q[q.length-1];break;}}if(opsState.cap>0&&v>opsState.cap)return a.initial;return Math.max(1,Math.floor(v));}
 function opsAdvance(a,win,bet){switch(a.strategy){case'martingale':a.step=win?0:a.step+1;break;case'fibonacci':a.step=win?Math.max(0,a.step-2):a.step+1;break;case'dalembert':a.step=win?Math.max(0,a.step-1):a.step+1;break;case'paroli':a.step=win?(a.step+1>=3?0:a.step+1):0;break;case'oscar':if(win){a.cycleProfit+=bet;if(a.cycleProfit>=a.initial){a.cycleProfit=0;a.step=0;}else a.step++;}else a.cycleProfit-=bet;break;case'flat':a.step=0;break;case'labouchere':if(!a.labSeq?.length)a.labSeq=[1,2,3];if(win){a.labSeq=a.labSeq.length<=2?[]:a.labSeq.slice(1,-1);if(!a.labSeq.length)a.labSeq=[1,2,3];}else a.labSeq.push(Math.max(1,Math.round(bet/a.initial)));break;}if(opsState.cap>0&&opsStake(a)>opsState.cap){a.step=0;a.cycleProfit=0;a.labSeq=[1,2,3];}}
 function opsWin(sector,n){const x=n==='00'?0:Number(n);if(x<1||x>36)return false;switch(sector){case'red':return redNums.has(x);case'black':return !redNums.has(x);case'even':return x%2===0;case'odd':return x%2===1;case'low':return x<=18;case'high':return x>=19;default:return false;}}
@@ -1039,7 +1039,7 @@ renderSettings();renderPad();renderStatus();renderHistory();
   subnav(pages.analysis,[['성과',[sections[5]]],['흐름',[sections[6]]],['숫자 빈도',[frequencyPanel].filter(Boolean)]]);
 
 
-  const header=document.createElement('div');header.className='premium-head';header.innerHTML='<b>ROULETTE / LAB</b><span>V29 · SIMULATION ONLY</span>';main.prepend(header);
+  const header=document.createElement('div');header.className='premium-head';header.innerHTML='<b>ROULETTE / LAB</b><span>V30 · SIMULATION ONLY</span>';main.prepend(header);
   const dashboard=document.createElement('section');dashboard.className='panel';dashboard.innerHTML=`<h2>연습 대시보드</h2><div class="dash-metrics" id="dashMetrics"></div><h2 style="margin-top:18px">누적 가상 손익 추이</h2><div id="dashChart"></div><h2 style="margin-top:18px">최근 결과</h2><div class="dash-recent" id="dashRecent"></div><p class="note">미국식 룰렛의 일반 1:1 배팅은 이론상 기대 손실률 5.26%입니다. 과거 기록은 다음 결과를 예측하지 않습니다.</p><div class="dash-quick"><button data-go="play">연습 시작</button><button data-go="analysis">결과 분석</button><button data-go="research">전략 검증</button><button data-go="records">기록 관리</button></div>`;pages.home.append(dashboard);
   dashboard.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>nav.querySelector('[data-target="'+b.dataset.go+'"]').click());
   function updateDashboard(){const hs=state.history||[];let net=0,peak=0,dd=0;const vals=[0];let wins=0,count=0;for(const h of hs){const os=h.outcomes||[];count+=os.length;wins+=os.filter(o=>o.win).length;net+=Number.isFinite(h.walletDelta)?h.walletDelta:os.reduce((a,o)=>a+(o.win?1:-1)*Number(o.bet||0),0);vals.push(net);peak=Math.max(peak,net);dd=Math.max(dd,peak-net);}const metrics=[['기록 회차',hs.length.toLocaleString('ko-KR')+'회'],['누적 손익',money(net)],['섹터 적중률',count?(wins/count*100).toFixed(1)+'%':'—'],['최대 낙폭',money(dd)]];document.getElementById('dashMetrics').innerHTML=metrics.map(([a,b])=>`<div class="card"><div class="muted">${a}</div><div class="amount">${b}</div></div>`).join('');const recent=document.getElementById('dashRecent');recent.replaceChildren();hs.slice(-12).reverse().forEach(h=>{const n=String(h.number);const e=document.createElement('span');e.textContent=n;e.className=n==='0'||n==='00'?'g':redNums.has(Number(n))?'r':'';recent.append(e);});if(!hs.length)recent.textContent='아직 기록이 없습니다.';const lo=vals.reduce((a,b)=>Math.min(a,b),0),hi=vals.reduce((a,b)=>Math.max(a,b),0),range=hi-lo||1;const sample=vals.length>300?vals.filter((_,i)=>i%Math.ceil(vals.length/300)===0||i===vals.length-1):vals;const y=v=>110-(v-lo)/range*96;const pts=sample.map((v,i)=>`${8+i*304/Math.max(1,sample.length-1)},${y(v)}`).join(' ');document.getElementById('dashChart').innerHTML=hs.length?`<svg class="dash-chart" viewBox="0 0 320 125" role="img" aria-label="누적 손익 추이"><line x1="8" x2="312" y1="${y(0)}" y2="${y(0)}" stroke="#8296a9" stroke-dasharray="4 4"/><polyline points="${pts}" fill="none" stroke="#42d9ae" stroke-width="2.5" stroke-linejoin="round"/></svg>`:'<p class="note">연습 결과를 기록하면 그래프가 표시됩니다.</p>';}
