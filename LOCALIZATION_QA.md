@@ -1,0 +1,9 @@
+# v36.2 Localization QA / 다국어 검수 기록
+
+- Base: v36.1 settings ZIP. Storage keys and strategy calculation logic were not intentionally changed.
+- 489 catalog entries: Korean source plus 7 target translations for each entry. Catalog completeness does NOT prove complete coverage of every possible message or grammar quality.
+- Local Chromium offline HTML harness with an in-memory localStorage substitute, 360 x 780 viewport. Local HTTP navigation was blocked by the environment, so real origin, service worker, reload and actual-device persistence were not tested.
+- Repeated checks: 8 locales × 2 wheel modes. The extended run printed all 16 combinations with 0 residual Korean-source detections, 0 English fallback detections and 0 pageerror events in tested scenarios, before timing out at teardown. The result file from that timed-out run was not persisted; final source was subsequently expanded to translate remaining catalog fallbacks and several English-origin errors, and syntax checked again.
+- Tested paths: seven tab navigation, seven strategy selections, 24 simulated manual rounds, backtest, Monte Carlo (100 x 50), adaptive virtual simulation, historical optimization, walk-forward, portfolio, result-save, export initiation and selected confirmation/error dialogs. The harness dismisses confirmations; it does not verify actual downloads or every data import/restore operation. It does not prove every user action, responsive layout, locale grammar, or calculation correctness.
+- Translation still uses source-text matching and fragment replacement, not fully key-based i18n. Dynamic exceptional paths and translated CSV contents may still require work. Native-speaker review and actual device testing remain necessary.
+- Deploy all files in roulette_pwa, especially new locales.js and updated sw.js. Back up existing records first. Do not deploy as a final store release yet.

@@ -1,9 +1,9 @@
 {
   "id": "./",
-  "name": "Roulette Strategy Lab v35",
-  "short_name": "Roulette v35",
-  "description": "가상 칩 룰렛 플레이, 전략 분석 및 학습·검증 및 롤링 검증 기반 백테스트 시뮬레이터",
-  "lang": "ko-KR",
+  "name": "Roulette Strategy Lab v36.2",
+  "short_name": "Roulette v36.2",
+  "description": "Virtual roulette probability and risk simulator. No real-money transactions.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
