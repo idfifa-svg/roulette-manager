@@ -1,0 +1,1 @@
+Guide: 8 languages, 9 topics, direct links to 7 existing destinations. Existing calculation and storage code unchanged. Native build not tested.
