@@ -1,4 +1,4 @@
-# v36.2 — data safety and simulation allocation
+# v36.4 — data safety and simulation allocation
 
 Wheel-specific backup filenames; 20 MiB import limit; JSON restore persists before replacing live state; Monte Carlo skips unused curve allocations. Existing storage keys and strategy rules unchanged. Browser/device testing pending.
 
