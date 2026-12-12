@@ -1,3 +1,7 @@
+# v36.6 — responsive localization UI
+
+Compact localized navigation labels on narrow screens; full accessible names retained. Responsive form layouts and dynamic bottom navigation clearance. Simulation and persistence logic unchanged.
+
 # v36.5 — data safety and simulation allocation
 
 Wheel-specific backup filenames; 20 MiB import limit; JSON restore persists before replacing live state; Monte Carlo skips unused curve allocations. Existing storage keys and strategy rules unchanged. Browser/device testing pending.

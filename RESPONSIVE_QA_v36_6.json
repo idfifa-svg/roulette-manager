@@ -1,0 +1,2786 @@
+[
+  {
+    "labels": [
+      "홈",
+      "플레이",
+      "분석",
+      "연구",
+      "운영",
+      "기록",
+      "설정"
+    ],
+    "names": [
+      "홈",
+      "플레이",
+      "분석",
+      "전략연구",
+      "자동운영",
+      "기록관리",
+      "설정"
+    ],
+    "minWidth": 44,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ko",
+    "wheel": "us",
+    "width": 320,
+    "errors": []
+  },
+  {
+    "labels": [
+      "홈",
+      "플레이",
+      "분석",
+      "연구",
+      "운영",
+      "기록",
+      "설정"
+    ],
+    "names": [
+      "홈",
+      "플레이",
+      "분석",
+      "전략연구",
+      "자동운영",
+      "기록관리",
+      "설정"
+    ],
+    "minWidth": 50,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ko",
+    "wheel": "us",
+    "width": 360,
+    "errors": []
+  },
+  {
+    "labels": [
+      "홈",
+      "플레이",
+      "분석",
+      "연구",
+      "운영",
+      "기록",
+      "설정"
+    ],
+    "names": [
+      "홈",
+      "플레이",
+      "분석",
+      "전략연구",
+      "자동운영",
+      "기록관리",
+      "설정"
+    ],
+    "minWidth": 60,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ko",
+    "wheel": "us",
+    "width": 430,
+    "errors": []
+  },
+  {
+    "labels": [
+      "홈",
+      "플레이",
+      "분석",
+      "연구",
+      "운영",
+      "기록",
+      "설정"
+    ],
+    "names": [
+      "홈",
+      "플레이",
+      "분석",
+      "전략연구",
+      "자동운영",
+      "기록관리",
+      "설정"
+    ],
+    "minWidth": 76,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ko",
+    "wheel": "us",
+    "width": 541,
+    "errors": []
+  },
+  {
+    "labels": [
+      "홈",
+      "플레이",
+      "분석",
+      "전략연구",
+      "자동운영",
+      "기록관리",
+      "설정"
+    ],
+    "names": [
+      "홈",
+      "플레이",
+      "분석",
+      "전략연구",
+      "자동운영",
+      "기록관리",
+      "설정"
+    ],
+    "minWidth": 92,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ko",
+    "wheel": "us",
+    "width": 651,
+    "errors": []
+  },
+  {
+    "labels": [
+      "홈",
+      "플레이",
+      "분석",
+      "전략연구",
+      "자동운영",
+      "기록관리",
+      "설정"
+    ],
+    "names": [
+      "홈",
+      "플레이",
+      "분석",
+      "전략연구",
+      "자동운영",
+      "기록관리",
+      "설정"
+    ],
+    "minWidth": 113,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ko",
+    "wheel": "us",
+    "width": 800,
+    "errors": []
+  },
+  {
+    "labels": [
+      "홈",
+      "플레이",
+      "분석",
+      "연구",
+      "운영",
+      "기록",
+      "설정"
+    ],
+    "names": [
+      "홈",
+      "플레이",
+      "분석",
+      "전략연구",
+      "자동운영",
+      "기록관리",
+      "설정"
+    ],
+    "minWidth": 44,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ko",
+    "wheel": "eu",
+    "width": 320,
+    "errors": []
+  },
+  {
+    "labels": [
+      "홈",
+      "플레이",
+      "분석",
+      "연구",
+      "운영",
+      "기록",
+      "설정"
+    ],
+    "names": [
+      "홈",
+      "플레이",
+      "분석",
+      "전략연구",
+      "자동운영",
+      "기록관리",
+      "설정"
+    ],
+    "minWidth": 50,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ko",
+    "wheel": "eu",
+    "width": 360,
+    "errors": []
+  },
+  {
+    "labels": [
+      "홈",
+      "플레이",
+      "분석",
+      "연구",
+      "운영",
+      "기록",
+      "설정"
+    ],
+    "names": [
+      "홈",
+      "플레이",
+      "분석",
+      "전략연구",
+      "자동운영",
+      "기록관리",
+      "설정"
+    ],
+    "minWidth": 60,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ko",
+    "wheel": "eu",
+    "width": 430,
+    "errors": []
+  },
+  {
+    "labels": [
+      "홈",
+      "플레이",
+      "분석",
+      "연구",
+      "운영",
+      "기록",
+      "설정"
+    ],
+    "names": [
+      "홈",
+      "플레이",
+      "분석",
+      "전략연구",
+      "자동운영",
+      "기록관리",
+      "설정"
+    ],
+    "minWidth": 76,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ko",
+    "wheel": "eu",
+    "width": 541,
+    "errors": []
+  },
+  {
+    "labels": [
+      "홈",
+      "플레이",
+      "분석",
+      "전략연구",
+      "자동운영",
+      "기록관리",
+      "설정"
+    ],
+    "names": [
+      "홈",
+      "플레이",
+      "분석",
+      "전략연구",
+      "자동운영",
+      "기록관리",
+      "설정"
+    ],
+    "minWidth": 92,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ko",
+    "wheel": "eu",
+    "width": 651,
+    "errors": []
+  },
+  {
+    "labels": [
+      "홈",
+      "플레이",
+      "분석",
+      "전략연구",
+      "자동운영",
+      "기록관리",
+      "설정"
+    ],
+    "names": [
+      "홈",
+      "플레이",
+      "분석",
+      "전략연구",
+      "자동운영",
+      "기록관리",
+      "설정"
+    ],
+    "minWidth": 113,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ko",
+    "wheel": "eu",
+    "width": 800,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Home",
+      "Play",
+      "Stats",
+      "Study",
+      "Sim.",
+      "Logs",
+      "Setup"
+    ],
+    "names": [
+      "Home",
+      "Play",
+      "Analysis",
+      "Research",
+      "Simulation",
+      "Records",
+      "Settings"
+    ],
+    "minWidth": 44,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "en",
+    "wheel": "us",
+    "width": 320,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Home",
+      "Play",
+      "Stats",
+      "Study",
+      "Sim.",
+      "Logs",
+      "Setup"
+    ],
+    "names": [
+      "Home",
+      "Play",
+      "Analysis",
+      "Research",
+      "Simulation",
+      "Records",
+      "Settings"
+    ],
+    "minWidth": 50,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "en",
+    "wheel": "us",
+    "width": 360,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Home",
+      "Play",
+      "Stats",
+      "Study",
+      "Sim.",
+      "Logs",
+      "Setup"
+    ],
+    "names": [
+      "Home",
+      "Play",
+      "Analysis",
+      "Research",
+      "Simulation",
+      "Records",
+      "Settings"
+    ],
+    "minWidth": 60,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "en",
+    "wheel": "us",
+    "width": 430,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Home",
+      "Play",
+      "Stats",
+      "Study",
+      "Sim.",
+      "Logs",
+      "Setup"
+    ],
+    "names": [
+      "Home",
+      "Play",
+      "Analysis",
+      "Research",
+      "Simulation",
+      "Records",
+      "Settings"
+    ],
+    "minWidth": 76,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "en",
+    "wheel": "us",
+    "width": 541,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Home",
+      "Play",
+      "Analysis",
+      "Research",
+      "Simulation",
+      "Records",
+      "Settings"
+    ],
+    "names": [
+      "Home",
+      "Play",
+      "Analysis",
+      "Research",
+      "Simulation",
+      "Records",
+      "Settings"
+    ],
+    "minWidth": 92,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "en",
+    "wheel": "us",
+    "width": 651,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Home",
+      "Play",
+      "Analysis",
+      "Research",
+      "Simulation",
+      "Records",
+      "Settings"
+    ],
+    "names": [
+      "Home",
+      "Play",
+      "Analysis",
+      "Research",
+      "Simulation",
+      "Records",
+      "Settings"
+    ],
+    "minWidth": 113,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "en",
+    "wheel": "us",
+    "width": 800,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Home",
+      "Play",
+      "Stats",
+      "Study",
+      "Sim.",
+      "Logs",
+      "Setup"
+    ],
+    "names": [
+      "Home",
+      "Play",
+      "Analysis",
+      "Research",
+      "Simulation",
+      "Records",
+      "Settings"
+    ],
+    "minWidth": 44,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "en",
+    "wheel": "eu",
+    "width": 320,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Home",
+      "Play",
+      "Stats",
+      "Study",
+      "Sim.",
+      "Logs",
+      "Setup"
+    ],
+    "names": [
+      "Home",
+      "Play",
+      "Analysis",
+      "Research",
+      "Simulation",
+      "Records",
+      "Settings"
+    ],
+    "minWidth": 50,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "en",
+    "wheel": "eu",
+    "width": 360,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Home",
+      "Play",
+      "Stats",
+      "Study",
+      "Sim.",
+      "Logs",
+      "Setup"
+    ],
+    "names": [
+      "Home",
+      "Play",
+      "Analysis",
+      "Research",
+      "Simulation",
+      "Records",
+      "Settings"
+    ],
+    "minWidth": 60,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "en",
+    "wheel": "eu",
+    "width": 430,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Home",
+      "Play",
+      "Stats",
+      "Study",
+      "Sim.",
+      "Logs",
+      "Setup"
+    ],
+    "names": [
+      "Home",
+      "Play",
+      "Analysis",
+      "Research",
+      "Simulation",
+      "Records",
+      "Settings"
+    ],
+    "minWidth": 76,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "en",
+    "wheel": "eu",
+    "width": 541,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Home",
+      "Play",
+      "Analysis",
+      "Research",
+      "Simulation",
+      "Records",
+      "Settings"
+    ],
+    "names": [
+      "Home",
+      "Play",
+      "Analysis",
+      "Research",
+      "Simulation",
+      "Records",
+      "Settings"
+    ],
+    "minWidth": 92,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "en",
+    "wheel": "eu",
+    "width": 651,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Home",
+      "Play",
+      "Analysis",
+      "Research",
+      "Simulation",
+      "Records",
+      "Settings"
+    ],
+    "names": [
+      "Home",
+      "Play",
+      "Analysis",
+      "Research",
+      "Simulation",
+      "Records",
+      "Settings"
+    ],
+    "minWidth": 113,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "en",
+    "wheel": "eu",
+    "width": 800,
+    "errors": []
+  },
+  {
+    "labels": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "研究",
+      "運用",
+      "記録",
+      "設定"
+    ],
+    "names": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "戦略研究",
+      "自動運用",
+      "記録管理",
+      "設定"
+    ],
+    "minWidth": 44,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ja",
+    "wheel": "us",
+    "width": 320,
+    "errors": []
+  },
+  {
+    "labels": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "研究",
+      "運用",
+      "記録",
+      "設定"
+    ],
+    "names": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "戦略研究",
+      "自動運用",
+      "記録管理",
+      "設定"
+    ],
+    "minWidth": 50,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ja",
+    "wheel": "us",
+    "width": 360,
+    "errors": []
+  },
+  {
+    "labels": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "研究",
+      "運用",
+      "記録",
+      "設定"
+    ],
+    "names": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "戦略研究",
+      "自動運用",
+      "記録管理",
+      "設定"
+    ],
+    "minWidth": 60,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ja",
+    "wheel": "us",
+    "width": 430,
+    "errors": []
+  },
+  {
+    "labels": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "研究",
+      "運用",
+      "記録",
+      "設定"
+    ],
+    "names": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "戦略研究",
+      "自動運用",
+      "記録管理",
+      "設定"
+    ],
+    "minWidth": 76,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ja",
+    "wheel": "us",
+    "width": 541,
+    "errors": []
+  },
+  {
+    "labels": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "戦略研究",
+      "自動運用",
+      "記録管理",
+      "設定"
+    ],
+    "names": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "戦略研究",
+      "自動運用",
+      "記録管理",
+      "設定"
+    ],
+    "minWidth": 92,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ja",
+    "wheel": "us",
+    "width": 651,
+    "errors": []
+  },
+  {
+    "labels": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "戦略研究",
+      "自動運用",
+      "記録管理",
+      "設定"
+    ],
+    "names": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "戦略研究",
+      "自動運用",
+      "記録管理",
+      "設定"
+    ],
+    "minWidth": 113,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ja",
+    "wheel": "us",
+    "width": 800,
+    "errors": []
+  },
+  {
+    "labels": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "研究",
+      "運用",
+      "記録",
+      "設定"
+    ],
+    "names": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "戦略研究",
+      "自動運用",
+      "記録管理",
+      "設定"
+    ],
+    "minWidth": 44,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ja",
+    "wheel": "eu",
+    "width": 320,
+    "errors": []
+  },
+  {
+    "labels": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "研究",
+      "運用",
+      "記録",
+      "設定"
+    ],
+    "names": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "戦略研究",
+      "自動運用",
+      "記録管理",
+      "設定"
+    ],
+    "minWidth": 50,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ja",
+    "wheel": "eu",
+    "width": 360,
+    "errors": []
+  },
+  {
+    "labels": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "研究",
+      "運用",
+      "記録",
+      "設定"
+    ],
+    "names": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "戦略研究",
+      "自動運用",
+      "記録管理",
+      "設定"
+    ],
+    "minWidth": 60,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ja",
+    "wheel": "eu",
+    "width": 430,
+    "errors": []
+  },
+  {
+    "labels": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "研究",
+      "運用",
+      "記録",
+      "設定"
+    ],
+    "names": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "戦略研究",
+      "自動運用",
+      "記録管理",
+      "設定"
+    ],
+    "minWidth": 76,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ja",
+    "wheel": "eu",
+    "width": 541,
+    "errors": []
+  },
+  {
+    "labels": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "戦略研究",
+      "自動運用",
+      "記録管理",
+      "設定"
+    ],
+    "names": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "戦略研究",
+      "自動運用",
+      "記録管理",
+      "設定"
+    ],
+    "minWidth": 92,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ja",
+    "wheel": "eu",
+    "width": 651,
+    "errors": []
+  },
+  {
+    "labels": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "戦略研究",
+      "自動運用",
+      "記録管理",
+      "設定"
+    ],
+    "names": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "戦略研究",
+      "自動運用",
+      "記録管理",
+      "設定"
+    ],
+    "minWidth": 113,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "ja",
+    "wheel": "eu",
+    "width": 800,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Inicio",
+      "Juego",
+      "Datos",
+      "Estudio",
+      "Sim.",
+      "Hist.",
+      "Ajustes"
+    ],
+    "names": [
+      "Inicio",
+      "Juego",
+      "Análisis",
+      "Investigación",
+      "Simulación",
+      "Historial",
+      "Ajustes"
+    ],
+    "minWidth": 44,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "es",
+    "wheel": "us",
+    "width": 320,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Inicio",
+      "Juego",
+      "Datos",
+      "Estudio",
+      "Sim.",
+      "Hist.",
+      "Ajustes"
+    ],
+    "names": [
+      "Inicio",
+      "Juego",
+      "Análisis",
+      "Investigación",
+      "Simulación",
+      "Historial",
+      "Ajustes"
+    ],
+    "minWidth": 50,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "es",
+    "wheel": "us",
+    "width": 360,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Inicio",
+      "Juego",
+      "Datos",
+      "Estudio",
+      "Sim.",
+      "Hist.",
+      "Ajustes"
+    ],
+    "names": [
+      "Inicio",
+      "Juego",
+      "Análisis",
+      "Investigación",
+      "Simulación",
+      "Historial",
+      "Ajustes"
+    ],
+    "minWidth": 60,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "es",
+    "wheel": "us",
+    "width": 430,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Inicio",
+      "Juego",
+      "Datos",
+      "Estudio",
+      "Sim.",
+      "Hist.",
+      "Ajustes"
+    ],
+    "names": [
+      "Inicio",
+      "Juego",
+      "Análisis",
+      "Investigación",
+      "Simulación",
+      "Historial",
+      "Ajustes"
+    ],
+    "minWidth": 76,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "es",
+    "wheel": "us",
+    "width": 541,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Inicio",
+      "Juego",
+      "Análisis",
+      "Investigación",
+      "Simulación",
+      "Historial",
+      "Ajustes"
+    ],
+    "names": [
+      "Inicio",
+      "Juego",
+      "Análisis",
+      "Investigación",
+      "Simulación",
+      "Historial",
+      "Ajustes"
+    ],
+    "minWidth": 92,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "es",
+    "wheel": "us",
+    "width": 651,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Inicio",
+      "Juego",
+      "Análisis",
+      "Investigación",
+      "Simulación",
+      "Historial",
+      "Ajustes"
+    ],
+    "names": [
+      "Inicio",
+      "Juego",
+      "Análisis",
+      "Investigación",
+      "Simulación",
+      "Historial",
+      "Ajustes"
+    ],
+    "minWidth": 113,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "es",
+    "wheel": "us",
+    "width": 800,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Inicio",
+      "Juego",
+      "Datos",
+      "Estudio",
+      "Sim.",
+      "Hist.",
+      "Ajustes"
+    ],
+    "names": [
+      "Inicio",
+      "Juego",
+      "Análisis",
+      "Investigación",
+      "Simulación",
+      "Historial",
+      "Ajustes"
+    ],
+    "minWidth": 44,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "es",
+    "wheel": "eu",
+    "width": 320,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Inicio",
+      "Juego",
+      "Datos",
+      "Estudio",
+      "Sim.",
+      "Hist.",
+      "Ajustes"
+    ],
+    "names": [
+      "Inicio",
+      "Juego",
+      "Análisis",
+      "Investigación",
+      "Simulación",
+      "Historial",
+      "Ajustes"
+    ],
+    "minWidth": 50,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "es",
+    "wheel": "eu",
+    "width": 360,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Inicio",
+      "Juego",
+      "Datos",
+      "Estudio",
+      "Sim.",
+      "Hist.",
+      "Ajustes"
+    ],
+    "names": [
+      "Inicio",
+      "Juego",
+      "Análisis",
+      "Investigación",
+      "Simulación",
+      "Historial",
+      "Ajustes"
+    ],
+    "minWidth": 60,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "es",
+    "wheel": "eu",
+    "width": 430,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Inicio",
+      "Juego",
+      "Datos",
+      "Estudio",
+      "Sim.",
+      "Hist.",
+      "Ajustes"
+    ],
+    "names": [
+      "Inicio",
+      "Juego",
+      "Análisis",
+      "Investigación",
+      "Simulación",
+      "Historial",
+      "Ajustes"
+    ],
+    "minWidth": 76,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "es",
+    "wheel": "eu",
+    "width": 541,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Inicio",
+      "Juego",
+      "Análisis",
+      "Investigación",
+      "Simulación",
+      "Historial",
+      "Ajustes"
+    ],
+    "names": [
+      "Inicio",
+      "Juego",
+      "Análisis",
+      "Investigación",
+      "Simulación",
+      "Historial",
+      "Ajustes"
+    ],
+    "minWidth": 92,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "es",
+    "wheel": "eu",
+    "width": 651,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Inicio",
+      "Juego",
+      "Análisis",
+      "Investigación",
+      "Simulación",
+      "Historial",
+      "Ajustes"
+    ],
+    "names": [
+      "Inicio",
+      "Juego",
+      "Análisis",
+      "Investigación",
+      "Simulación",
+      "Historial",
+      "Ajustes"
+    ],
+    "minWidth": 113,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "es",
+    "wheel": "eu",
+    "width": 800,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Início",
+      "Jogar",
+      "Dados",
+      "Estudo",
+      "Sim.",
+      "Hist.",
+      "Ajustes"
+    ],
+    "names": [
+      "Início",
+      "Jogar",
+      "Análise",
+      "Pesquisa",
+      "Simulação",
+      "Histórico",
+      "Configurações"
+    ],
+    "minWidth": 44,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "pt",
+    "wheel": "us",
+    "width": 320,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Início",
+      "Jogar",
+      "Dados",
+      "Estudo",
+      "Sim.",
+      "Hist.",
+      "Ajustes"
+    ],
+    "names": [
+      "Início",
+      "Jogar",
+      "Análise",
+      "Pesquisa",
+      "Simulação",
+      "Histórico",
+      "Configurações"
+    ],
+    "minWidth": 50,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "pt",
+    "wheel": "us",
+    "width": 360,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Início",
+      "Jogar",
+      "Dados",
+      "Estudo",
+      "Sim.",
+      "Hist.",
+      "Ajustes"
+    ],
+    "names": [
+      "Início",
+      "Jogar",
+      "Análise",
+      "Pesquisa",
+      "Simulação",
+      "Histórico",
+      "Configurações"
+    ],
+    "minWidth": 60,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "pt",
+    "wheel": "us",
+    "width": 430,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Início",
+      "Jogar",
+      "Dados",
+      "Estudo",
+      "Sim.",
+      "Hist.",
+      "Ajustes"
+    ],
+    "names": [
+      "Início",
+      "Jogar",
+      "Análise",
+      "Pesquisa",
+      "Simulação",
+      "Histórico",
+      "Configurações"
+    ],
+    "minWidth": 76,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "pt",
+    "wheel": "us",
+    "width": 541,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Início",
+      "Jogar",
+      "Análise",
+      "Pesquisa",
+      "Simulação",
+      "Histórico",
+      "Configurações"
+    ],
+    "names": [
+      "Início",
+      "Jogar",
+      "Análise",
+      "Pesquisa",
+      "Simulação",
+      "Histórico",
+      "Configurações"
+    ],
+    "minWidth": 92,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "pt",
+    "wheel": "us",
+    "width": 651,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Início",
+      "Jogar",
+      "Análise",
+      "Pesquisa",
+      "Simulação",
+      "Histórico",
+      "Configurações"
+    ],
+    "names": [
+      "Início",
+      "Jogar",
+      "Análise",
+      "Pesquisa",
+      "Simulação",
+      "Histórico",
+      "Configurações"
+    ],
+    "minWidth": 113,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "pt",
+    "wheel": "us",
+    "width": 800,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Início",
+      "Jogar",
+      "Dados",
+      "Estudo",
+      "Sim.",
+      "Hist.",
+      "Ajustes"
+    ],
+    "names": [
+      "Início",
+      "Jogar",
+      "Análise",
+      "Pesquisa",
+      "Simulação",
+      "Histórico",
+      "Configurações"
+    ],
+    "minWidth": 44,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "pt",
+    "wheel": "eu",
+    "width": 320,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Início",
+      "Jogar",
+      "Dados",
+      "Estudo",
+      "Sim.",
+      "Hist.",
+      "Ajustes"
+    ],
+    "names": [
+      "Início",
+      "Jogar",
+      "Análise",
+      "Pesquisa",
+      "Simulação",
+      "Histórico",
+      "Configurações"
+    ],
+    "minWidth": 50,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "pt",
+    "wheel": "eu",
+    "width": 360,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Início",
+      "Jogar",
+      "Dados",
+      "Estudo",
+      "Sim.",
+      "Hist.",
+      "Ajustes"
+    ],
+    "names": [
+      "Início",
+      "Jogar",
+      "Análise",
+      "Pesquisa",
+      "Simulação",
+      "Histórico",
+      "Configurações"
+    ],
+    "minWidth": 60,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "pt",
+    "wheel": "eu",
+    "width": 430,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Início",
+      "Jogar",
+      "Dados",
+      "Estudo",
+      "Sim.",
+      "Hist.",
+      "Ajustes"
+    ],
+    "names": [
+      "Início",
+      "Jogar",
+      "Análise",
+      "Pesquisa",
+      "Simulação",
+      "Histórico",
+      "Configurações"
+    ],
+    "minWidth": 76,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "pt",
+    "wheel": "eu",
+    "width": 541,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Início",
+      "Jogar",
+      "Análise",
+      "Pesquisa",
+      "Simulação",
+      "Histórico",
+      "Configurações"
+    ],
+    "names": [
+      "Início",
+      "Jogar",
+      "Análise",
+      "Pesquisa",
+      "Simulação",
+      "Histórico",
+      "Configurações"
+    ],
+    "minWidth": 92,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "pt",
+    "wheel": "eu",
+    "width": 651,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Início",
+      "Jogar",
+      "Análise",
+      "Pesquisa",
+      "Simulação",
+      "Histórico",
+      "Configurações"
+    ],
+    "names": [
+      "Início",
+      "Jogar",
+      "Análise",
+      "Pesquisa",
+      "Simulação",
+      "Histórico",
+      "Configurações"
+    ],
+    "minWidth": 113,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "pt",
+    "wheel": "eu",
+    "width": 800,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Labor",
+      "Sim.",
+      "Verlauf",
+      "Einst."
+    ],
+    "names": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Forschung",
+      "Simulation",
+      "Verlauf",
+      "Einstellungen"
+    ],
+    "minWidth": 44,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "de",
+    "wheel": "us",
+    "width": 320,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Labor",
+      "Sim.",
+      "Verlauf",
+      "Einst."
+    ],
+    "names": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Forschung",
+      "Simulation",
+      "Verlauf",
+      "Einstellungen"
+    ],
+    "minWidth": 50,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "de",
+    "wheel": "us",
+    "width": 360,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Labor",
+      "Sim.",
+      "Verlauf",
+      "Einst."
+    ],
+    "names": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Forschung",
+      "Simulation",
+      "Verlauf",
+      "Einstellungen"
+    ],
+    "minWidth": 60,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "de",
+    "wheel": "us",
+    "width": 430,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Labor",
+      "Sim.",
+      "Verlauf",
+      "Einst."
+    ],
+    "names": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Forschung",
+      "Simulation",
+      "Verlauf",
+      "Einstellungen"
+    ],
+    "minWidth": 76,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "de",
+    "wheel": "us",
+    "width": 541,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Forschung",
+      "Simulation",
+      "Verlauf",
+      "Einstellungen"
+    ],
+    "names": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Forschung",
+      "Simulation",
+      "Verlauf",
+      "Einstellungen"
+    ],
+    "minWidth": 92,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "de",
+    "wheel": "us",
+    "width": 651,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Forschung",
+      "Simulation",
+      "Verlauf",
+      "Einstellungen"
+    ],
+    "names": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Forschung",
+      "Simulation",
+      "Verlauf",
+      "Einstellungen"
+    ],
+    "minWidth": 113,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "de",
+    "wheel": "us",
+    "width": 800,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Labor",
+      "Sim.",
+      "Verlauf",
+      "Einst."
+    ],
+    "names": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Forschung",
+      "Simulation",
+      "Verlauf",
+      "Einstellungen"
+    ],
+    "minWidth": 44,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "de",
+    "wheel": "eu",
+    "width": 320,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Labor",
+      "Sim.",
+      "Verlauf",
+      "Einst."
+    ],
+    "names": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Forschung",
+      "Simulation",
+      "Verlauf",
+      "Einstellungen"
+    ],
+    "minWidth": 50,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "de",
+    "wheel": "eu",
+    "width": 360,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Labor",
+      "Sim.",
+      "Verlauf",
+      "Einst."
+    ],
+    "names": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Forschung",
+      "Simulation",
+      "Verlauf",
+      "Einstellungen"
+    ],
+    "minWidth": 60,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "de",
+    "wheel": "eu",
+    "width": 430,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Labor",
+      "Sim.",
+      "Verlauf",
+      "Einst."
+    ],
+    "names": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Forschung",
+      "Simulation",
+      "Verlauf",
+      "Einstellungen"
+    ],
+    "minWidth": 76,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "de",
+    "wheel": "eu",
+    "width": 541,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Forschung",
+      "Simulation",
+      "Verlauf",
+      "Einstellungen"
+    ],
+    "names": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Forschung",
+      "Simulation",
+      "Verlauf",
+      "Einstellungen"
+    ],
+    "minWidth": 92,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "de",
+    "wheel": "eu",
+    "width": 651,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Forschung",
+      "Simulation",
+      "Verlauf",
+      "Einstellungen"
+    ],
+    "names": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Forschung",
+      "Simulation",
+      "Verlauf",
+      "Einstellungen"
+    ],
+    "minWidth": 113,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "de",
+    "wheel": "eu",
+    "width": 800,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Accueil",
+      "Jeu",
+      "Stats",
+      "Étude",
+      "Sim.",
+      "Journal",
+      "Régl."
+    ],
+    "names": [
+      "Accueil",
+      "Jeu",
+      "Analyse",
+      "Recherche",
+      "Simulation",
+      "Historique",
+      "Paramètres"
+    ],
+    "minWidth": 44,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "fr",
+    "wheel": "us",
+    "width": 320,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Accueil",
+      "Jeu",
+      "Stats",
+      "Étude",
+      "Sim.",
+      "Journal",
+      "Régl."
+    ],
+    "names": [
+      "Accueil",
+      "Jeu",
+      "Analyse",
+      "Recherche",
+      "Simulation",
+      "Historique",
+      "Paramètres"
+    ],
+    "minWidth": 50,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "fr",
+    "wheel": "us",
+    "width": 360,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Accueil",
+      "Jeu",
+      "Stats",
+      "Étude",
+      "Sim.",
+      "Journal",
+      "Régl."
+    ],
+    "names": [
+      "Accueil",
+      "Jeu",
+      "Analyse",
+      "Recherche",
+      "Simulation",
+      "Historique",
+      "Paramètres"
+    ],
+    "minWidth": 60,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "fr",
+    "wheel": "us",
+    "width": 430,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Accueil",
+      "Jeu",
+      "Stats",
+      "Étude",
+      "Sim.",
+      "Journal",
+      "Régl."
+    ],
+    "names": [
+      "Accueil",
+      "Jeu",
+      "Analyse",
+      "Recherche",
+      "Simulation",
+      "Historique",
+      "Paramètres"
+    ],
+    "minWidth": 76,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "fr",
+    "wheel": "us",
+    "width": 541,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Accueil",
+      "Jeu",
+      "Analyse",
+      "Recherche",
+      "Simulation",
+      "Historique",
+      "Paramètres"
+    ],
+    "names": [
+      "Accueil",
+      "Jeu",
+      "Analyse",
+      "Recherche",
+      "Simulation",
+      "Historique",
+      "Paramètres"
+    ],
+    "minWidth": 92,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "fr",
+    "wheel": "us",
+    "width": 651,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Accueil",
+      "Jeu",
+      "Analyse",
+      "Recherche",
+      "Simulation",
+      "Historique",
+      "Paramètres"
+    ],
+    "names": [
+      "Accueil",
+      "Jeu",
+      "Analyse",
+      "Recherche",
+      "Simulation",
+      "Historique",
+      "Paramètres"
+    ],
+    "minWidth": 113,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "fr",
+    "wheel": "us",
+    "width": 800,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Accueil",
+      "Jeu",
+      "Stats",
+      "Étude",
+      "Sim.",
+      "Journal",
+      "Régl."
+    ],
+    "names": [
+      "Accueil",
+      "Jeu",
+      "Analyse",
+      "Recherche",
+      "Simulation",
+      "Historique",
+      "Paramètres"
+    ],
+    "minWidth": 44,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "fr",
+    "wheel": "eu",
+    "width": 320,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Accueil",
+      "Jeu",
+      "Stats",
+      "Étude",
+      "Sim.",
+      "Journal",
+      "Régl."
+    ],
+    "names": [
+      "Accueil",
+      "Jeu",
+      "Analyse",
+      "Recherche",
+      "Simulation",
+      "Historique",
+      "Paramètres"
+    ],
+    "minWidth": 50,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "fr",
+    "wheel": "eu",
+    "width": 360,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Accueil",
+      "Jeu",
+      "Stats",
+      "Étude",
+      "Sim.",
+      "Journal",
+      "Régl."
+    ],
+    "names": [
+      "Accueil",
+      "Jeu",
+      "Analyse",
+      "Recherche",
+      "Simulation",
+      "Historique",
+      "Paramètres"
+    ],
+    "minWidth": 60,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "fr",
+    "wheel": "eu",
+    "width": 430,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Accueil",
+      "Jeu",
+      "Stats",
+      "Étude",
+      "Sim.",
+      "Journal",
+      "Régl."
+    ],
+    "names": [
+      "Accueil",
+      "Jeu",
+      "Analyse",
+      "Recherche",
+      "Simulation",
+      "Historique",
+      "Paramètres"
+    ],
+    "minWidth": 76,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "fr",
+    "wheel": "eu",
+    "width": 541,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Accueil",
+      "Jeu",
+      "Analyse",
+      "Recherche",
+      "Simulation",
+      "Historique",
+      "Paramètres"
+    ],
+    "names": [
+      "Accueil",
+      "Jeu",
+      "Analyse",
+      "Recherche",
+      "Simulation",
+      "Historique",
+      "Paramètres"
+    ],
+    "minWidth": 92,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "fr",
+    "wheel": "eu",
+    "width": 651,
+    "errors": []
+  },
+  {
+    "labels": [
+      "Accueil",
+      "Jeu",
+      "Analyse",
+      "Recherche",
+      "Simulation",
+      "Historique",
+      "Paramètres"
+    ],
+    "names": [
+      "Accueil",
+      "Jeu",
+      "Analyse",
+      "Recherche",
+      "Simulation",
+      "Historique",
+      "Paramètres"
+    ],
+    "minWidth": 113,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "fr",
+    "wheel": "eu",
+    "width": 800,
+    "errors": []
+  },
+  {
+    "labels": [
+      "首页",
+      "练习",
+      "分析",
+      "研究",
+      "模拟",
+      "记录",
+      "设置"
+    ],
+    "names": [
+      "首页",
+      "练习",
+      "分析",
+      "策略研究",
+      "自动模拟",
+      "记录管理",
+      "设置"
+    ],
+    "minWidth": 44,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "zh",
+    "wheel": "us",
+    "width": 320,
+    "errors": []
+  },
+  {
+    "labels": [
+      "首页",
+      "练习",
+      "分析",
+      "研究",
+      "模拟",
+      "记录",
+      "设置"
+    ],
+    "names": [
+      "首页",
+      "练习",
+      "分析",
+      "策略研究",
+      "自动模拟",
+      "记录管理",
+      "设置"
+    ],
+    "minWidth": 50,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "zh",
+    "wheel": "us",
+    "width": 360,
+    "errors": []
+  },
+  {
+    "labels": [
+      "首页",
+      "练习",
+      "分析",
+      "研究",
+      "模拟",
+      "记录",
+      "设置"
+    ],
+    "names": [
+      "首页",
+      "练习",
+      "分析",
+      "策略研究",
+      "自动模拟",
+      "记录管理",
+      "设置"
+    ],
+    "minWidth": 60,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "zh",
+    "wheel": "us",
+    "width": 430,
+    "errors": []
+  },
+  {
+    "labels": [
+      "首页",
+      "练习",
+      "分析",
+      "研究",
+      "模拟",
+      "记录",
+      "设置"
+    ],
+    "names": [
+      "首页",
+      "练习",
+      "分析",
+      "策略研究",
+      "自动模拟",
+      "记录管理",
+      "设置"
+    ],
+    "minWidth": 76,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "zh",
+    "wheel": "us",
+    "width": 541,
+    "errors": []
+  },
+  {
+    "labels": [
+      "首页",
+      "练习",
+      "分析",
+      "策略研究",
+      "自动模拟",
+      "记录管理",
+      "设置"
+    ],
+    "names": [
+      "首页",
+      "练习",
+      "分析",
+      "策略研究",
+      "自动模拟",
+      "记录管理",
+      "设置"
+    ],
+    "minWidth": 92,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "zh",
+    "wheel": "us",
+    "width": 651,
+    "errors": []
+  },
+  {
+    "labels": [
+      "首页",
+      "练习",
+      "分析",
+      "策略研究",
+      "自动模拟",
+      "记录管理",
+      "设置"
+    ],
+    "names": [
+      "首页",
+      "练习",
+      "分析",
+      "策略研究",
+      "自动模拟",
+      "记录管理",
+      "设置"
+    ],
+    "minWidth": 113,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "zh",
+    "wheel": "us",
+    "width": 800,
+    "errors": []
+  },
+  {
+    "labels": [
+      "首页",
+      "练习",
+      "分析",
+      "研究",
+      "模拟",
+      "记录",
+      "设置"
+    ],
+    "names": [
+      "首页",
+      "练习",
+      "分析",
+      "策略研究",
+      "自动模拟",
+      "记录管理",
+      "设置"
+    ],
+    "minWidth": 44,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "zh",
+    "wheel": "eu",
+    "width": 320,
+    "errors": []
+  },
+  {
+    "labels": [
+      "首页",
+      "练习",
+      "分析",
+      "研究",
+      "模拟",
+      "记录",
+      "设置"
+    ],
+    "names": [
+      "首页",
+      "练习",
+      "分析",
+      "策略研究",
+      "自动模拟",
+      "记录管理",
+      "设置"
+    ],
+    "minWidth": 50,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "zh",
+    "wheel": "eu",
+    "width": 360,
+    "errors": []
+  },
+  {
+    "labels": [
+      "首页",
+      "练习",
+      "分析",
+      "研究",
+      "模拟",
+      "记录",
+      "设置"
+    ],
+    "names": [
+      "首页",
+      "练习",
+      "分析",
+      "策略研究",
+      "自动模拟",
+      "记录管理",
+      "设置"
+    ],
+    "minWidth": 60,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "zh",
+    "wheel": "eu",
+    "width": 430,
+    "errors": []
+  },
+  {
+    "labels": [
+      "首页",
+      "练习",
+      "分析",
+      "研究",
+      "模拟",
+      "记录",
+      "设置"
+    ],
+    "names": [
+      "首页",
+      "练习",
+      "分析",
+      "策略研究",
+      "自动模拟",
+      "记录管理",
+      "设置"
+    ],
+    "minWidth": 76,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "zh",
+    "wheel": "eu",
+    "width": 541,
+    "errors": []
+  },
+  {
+    "labels": [
+      "首页",
+      "练习",
+      "分析",
+      "策略研究",
+      "自动模拟",
+      "记录管理",
+      "设置"
+    ],
+    "names": [
+      "首页",
+      "练习",
+      "分析",
+      "策略研究",
+      "自动模拟",
+      "记录管理",
+      "设置"
+    ],
+    "minWidth": 92,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "zh",
+    "wheel": "eu",
+    "width": 651,
+    "errors": []
+  },
+  {
+    "labels": [
+      "首页",
+      "练习",
+      "分析",
+      "策略研究",
+      "自动模拟",
+      "记录管理",
+      "设置"
+    ],
+    "names": [
+      "首页",
+      "练习",
+      "分析",
+      "策略研究",
+      "自动模拟",
+      "记录管理",
+      "设置"
+    ],
+    "minWidth": 113,
+    "issues": [],
+    "checks": 139,
+    "docOverflow": false,
+    "settings": true,
+    "lang": "zh",
+    "wheel": "eu",
+    "width": 800,
+    "errors": []
+  }
+]
