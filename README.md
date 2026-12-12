@@ -1,4 +1,4 @@
-# v36.4 — data safety and simulation allocation
+# v36.5 — data safety and simulation allocation
 
 Wheel-specific backup filenames; 20 MiB import limit; JSON restore persists before replacing live state; Monte Carlo skips unused curve allocations. Existing storage keys and strategy rules unchanged. Browser/device testing pending.
 
@@ -50,3 +50,6 @@ Six primary tabs, play/analysis/research subnavigation; existing storage keys un
 
 ## v33
 Visual theme, responsive navigation labels, focus states and card styling. Existing calculation and storage logic retained. Browser/device testing pending.
+
+## v36.5 navigation
+Seven distinct inline SVG icons; no external icon requests. Existing labels, translations, simulation and storage logic unchanged.

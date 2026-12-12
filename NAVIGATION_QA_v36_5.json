@@ -1,0 +1,322 @@
+[
+  {
+    "count": 7,
+    "distinct": 7,
+    "allSvg": true,
+    "labels": [
+      "Home",
+      "Play",
+      "Analysis",
+      "Research",
+      "Simulation",
+      "Records",
+      "Settings"
+    ],
+    "navigation": true,
+    "overflow": false,
+    "settings": true,
+    "lang": "en",
+    "wheel": "us",
+    "errors": []
+  },
+  {
+    "count": 7,
+    "distinct": 7,
+    "allSvg": true,
+    "labels": [
+      "Home",
+      "Play",
+      "Analysis",
+      "Research",
+      "Simulation",
+      "Records",
+      "Settings"
+    ],
+    "navigation": true,
+    "overflow": false,
+    "settings": true,
+    "lang": "en",
+    "wheel": "eu",
+    "errors": []
+  },
+  {
+    "count": 7,
+    "distinct": 7,
+    "allSvg": true,
+    "labels": [
+      "홈",
+      "플레이",
+      "분석",
+      "전략연구",
+      "자동운영",
+      "기록관리",
+      "설정"
+    ],
+    "navigation": true,
+    "overflow": false,
+    "settings": true,
+    "lang": "ko",
+    "wheel": "us",
+    "errors": []
+  },
+  {
+    "count": 7,
+    "distinct": 7,
+    "allSvg": true,
+    "labels": [
+      "홈",
+      "플레이",
+      "분석",
+      "전략연구",
+      "자동운영",
+      "기록관리",
+      "설정"
+    ],
+    "navigation": true,
+    "overflow": false,
+    "settings": true,
+    "lang": "ko",
+    "wheel": "eu",
+    "errors": []
+  },
+  {
+    "count": 7,
+    "distinct": 7,
+    "allSvg": true,
+    "labels": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "戦略研究",
+      "自動運用",
+      "記録管理",
+      "設定"
+    ],
+    "navigation": true,
+    "overflow": false,
+    "settings": true,
+    "lang": "ja",
+    "wheel": "us",
+    "errors": []
+  },
+  {
+    "count": 7,
+    "distinct": 7,
+    "allSvg": true,
+    "labels": [
+      "ホーム",
+      "プレイ",
+      "分析",
+      "戦略研究",
+      "自動運用",
+      "記録管理",
+      "設定"
+    ],
+    "navigation": true,
+    "overflow": false,
+    "settings": true,
+    "lang": "ja",
+    "wheel": "eu",
+    "errors": []
+  },
+  {
+    "count": 7,
+    "distinct": 7,
+    "allSvg": true,
+    "labels": [
+      "Inicio",
+      "Juego",
+      "Análisis",
+      "Investigación",
+      "Simulación",
+      "Historial",
+      "Ajustes"
+    ],
+    "navigation": true,
+    "overflow": false,
+    "settings": true,
+    "lang": "es",
+    "wheel": "us",
+    "errors": []
+  },
+  {
+    "count": 7,
+    "distinct": 7,
+    "allSvg": true,
+    "labels": [
+      "Inicio",
+      "Juego",
+      "Análisis",
+      "Investigación",
+      "Simulación",
+      "Historial",
+      "Ajustes"
+    ],
+    "navigation": true,
+    "overflow": false,
+    "settings": true,
+    "lang": "es",
+    "wheel": "eu",
+    "errors": []
+  },
+  {
+    "count": 7,
+    "distinct": 7,
+    "allSvg": true,
+    "labels": [
+      "Início",
+      "Jogar",
+      "Análise",
+      "Pesquisa",
+      "Simulação",
+      "Histórico",
+      "Configurações"
+    ],
+    "navigation": true,
+    "overflow": false,
+    "settings": true,
+    "lang": "pt",
+    "wheel": "us",
+    "errors": []
+  },
+  {
+    "count": 7,
+    "distinct": 7,
+    "allSvg": true,
+    "labels": [
+      "Início",
+      "Jogar",
+      "Análise",
+      "Pesquisa",
+      "Simulação",
+      "Histórico",
+      "Configurações"
+    ],
+    "navigation": true,
+    "overflow": false,
+    "settings": true,
+    "lang": "pt",
+    "wheel": "eu",
+    "errors": []
+  },
+  {
+    "count": 7,
+    "distinct": 7,
+    "allSvg": true,
+    "labels": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Forschung",
+      "Simulation",
+      "Verlauf",
+      "Einstellungen"
+    ],
+    "navigation": true,
+    "overflow": false,
+    "settings": true,
+    "lang": "de",
+    "wheel": "us",
+    "errors": []
+  },
+  {
+    "count": 7,
+    "distinct": 7,
+    "allSvg": true,
+    "labels": [
+      "Start",
+      "Spiel",
+      "Analyse",
+      "Forschung",
+      "Simulation",
+      "Verlauf",
+      "Einstellungen"
+    ],
+    "navigation": true,
+    "overflow": false,
+    "settings": true,
+    "lang": "de",
+    "wheel": "eu",
+    "errors": []
+  },
+  {
+    "count": 7,
+    "distinct": 7,
+    "allSvg": true,
+    "labels": [
+      "Accueil",
+      "Jeu",
+      "Analyse",
+      "Recherche",
+      "Simulation",
+      "Historique",
+      "Paramètres"
+    ],
+    "navigation": true,
+    "overflow": false,
+    "settings": true,
+    "lang": "fr",
+    "wheel": "us",
+    "errors": []
+  },
+  {
+    "count": 7,
+    "distinct": 7,
+    "allSvg": true,
+    "labels": [
+      "Accueil",
+      "Jeu",
+      "Analyse",
+      "Recherche",
+      "Simulation",
+      "Historique",
+      "Paramètres"
+    ],
+    "navigation": true,
+    "overflow": false,
+    "settings": true,
+    "lang": "fr",
+    "wheel": "eu",
+    "errors": []
+  },
+  {
+    "count": 7,
+    "distinct": 7,
+    "allSvg": true,
+    "labels": [
+      "首页",
+      "练习",
+      "分析",
+      "策略研究",
+      "自动模拟",
+      "记录管理",
+      "设置"
+    ],
+    "navigation": true,
+    "overflow": false,
+    "settings": true,
+    "lang": "zh",
+    "wheel": "us",
+    "errors": []
+  },
+  {
+    "count": 7,
+    "distinct": 7,
+    "allSvg": true,
+    "labels": [
+      "首页",
+      "练习",
+      "分析",
+      "策略研究",
+      "自动模拟",
+      "记录管理",
+      "设置"
+    ],
+    "navigation": true,
+    "overflow": false,
+    "settings": true,
+    "lang": "zh",
+    "wheel": "eu",
+    "errors": []
+  }
+]
