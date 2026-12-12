@@ -1,0 +1,498 @@
+[
+  {
+    "restore": true,
+    "rounds": 1,
+    "duplicate": 1,
+    "csvPreview": "CSV import previewTotal data rows: 1New records available: 0Duplicates excluded: 1Errors excluded: 0CancelAdd 0 new records",
+    "mixed": {
+      "unique": 1,
+      "duplicates": 1,
+      "errors": 1
+    },
+    "mixedPreview": "CSV import previewTotal data rows: 3New records available: 1Duplicates excluded: 1Errors excluded: 1CSV row 4: Invalid number, time, strategy, round, stake or sector resultCancelAdd 1 new records",
+    "committed": 2,
+    "saved": 2,
+    "dialogs": [
+      "Replace current app data with 1 backup records? Current data will be backed up first.",
+      "Restore failed: Check the file format or storage status.",
+      "Restore failed: Wheel type mismatch",
+      "Add 1 new records? 1 duplicates and 1 errors will be excluded.",
+      "CSV validation failed: Required columns are missing or column names are duplicated."
+    ],
+    "audit": {
+      "missing": [],
+      "englishFallback": []
+    },
+    "overflow": [],
+    "navOverflow": [],
+    "settingsOnly": true,
+    "language": "en",
+    "wheel": "us",
+    "pageErrors": []
+  },
+  {
+    "restore": true,
+    "rounds": 1,
+    "duplicate": 1,
+    "csvPreview": "CSV import previewTotal data rows: 1New records available: 0Duplicates excluded: 1Errors excluded: 0CancelAdd 0 new records",
+    "mixed": {
+      "unique": 1,
+      "duplicates": 1,
+      "errors": 1
+    },
+    "mixedPreview": "CSV import previewTotal data rows: 3New records available: 1Duplicates excluded: 1Errors excluded: 1CSV row 4: Invalid number, time, strategy, round, stake or sector resultCancelAdd 1 new records",
+    "committed": 2,
+    "saved": 2,
+    "dialogs": [
+      "Replace current app data with 1 backup records? Current data will be backed up first.",
+      "Restore failed: Check the file format or storage status.",
+      "Restore failed: Wheel type mismatch",
+      "Add 1 new records? 1 duplicates and 1 errors will be excluded.",
+      "CSV validation failed: Required columns are missing or column names are duplicated."
+    ],
+    "audit": {
+      "missing": [],
+      "englishFallback": []
+    },
+    "overflow": [],
+    "navOverflow": [],
+    "settingsOnly": true,
+    "language": "en",
+    "wheel": "eu",
+    "pageErrors": []
+  },
+  {
+    "restore": true,
+    "rounds": 1,
+    "duplicate": 1,
+    "csvPreview": "CSV 가져오기 미리보기전체 데이터 행: 1개추가 가능한 신규 기록: 0개중복으로 제외: 1개오류로 제외: 0개취소신규 0회 추가",
+    "mixed": {
+      "unique": 1,
+      "duplicates": 1,
+      "errors": 1
+    },
+    "mixedPreview": "CSV 가져오기 미리보기전체 데이터 행: 3개추가 가능한 신규 기록: 1개중복으로 제외: 1개오류로 제외: 1개CSV 4행: 숫자·시간·전략·회차·금액·섹터 결과 중 유효하지 않은 값이 있음취소신규 1회 추가",
+    "committed": 2,
+    "saved": 2,
+    "dialogs": [
+      "백업 파일의 1회 기록으로 현재 앱 데이터를 교체할까요? 복원 직전에 현재 데이터도 자동 백업됩니다.",
+      "백업 복원 실패: 파일 형식 또는 저장 상태를 확인하세요.",
+      "백업 복원 실패: 룰렛 종류가 일치하지 않습니다.",
+      "신규 기록 1회를 추가할까요? 중복 1회와 오류 1회는 제외됩니다.",
+      "CSV 검사 실패: 필수 열이 없거나 열 이름이 중복되었습니다."
+    ],
+    "audit": {
+      "missing": [],
+      "englishFallback": []
+    },
+    "overflow": [],
+    "navOverflow": [],
+    "settingsOnly": true,
+    "language": "ko",
+    "wheel": "us",
+    "pageErrors": []
+  },
+  {
+    "restore": true,
+    "rounds": 1,
+    "duplicate": 1,
+    "csvPreview": "CSV 가져오기 미리보기전체 데이터 행: 1개추가 가능한 신규 기록: 0개중복으로 제외: 1개오류로 제외: 0개취소신규 0회 추가",
+    "mixed": {
+      "unique": 1,
+      "duplicates": 1,
+      "errors": 1
+    },
+    "mixedPreview": "CSV 가져오기 미리보기전체 데이터 행: 3개추가 가능한 신규 기록: 1개중복으로 제외: 1개오류로 제외: 1개CSV 4행: 숫자·시간·전략·회차·금액·섹터 결과 중 유효하지 않은 값이 있음취소신규 1회 추가",
+    "committed": 2,
+    "saved": 2,
+    "dialogs": [
+      "백업 파일의 1회 기록으로 현재 앱 데이터를 교체할까요? 복원 직전에 현재 데이터도 자동 백업됩니다.",
+      "백업 복원 실패: 파일 형식 또는 저장 상태를 확인하세요.",
+      "백업 복원 실패: 룰렛 종류가 일치하지 않습니다.",
+      "신규 기록 1회를 추가할까요? 중복 1회와 오류 1회는 제외됩니다.",
+      "CSV 검사 실패: 필수 열이 없거나 열 이름이 중복되었습니다."
+    ],
+    "audit": {
+      "missing": [],
+      "englishFallback": []
+    },
+    "overflow": [],
+    "navOverflow": [],
+    "settingsOnly": true,
+    "language": "ko",
+    "wheel": "eu",
+    "pageErrors": []
+  },
+  {
+    "restore": true,
+    "rounds": 1,
+    "duplicate": 1,
+    "csvPreview": "CSV インポートのプレビューデータ行の総数：1件追加可能な新規記録： 0件重複のため除外： 1件エラーのため除外： 0件キャンセル新規0件を追加",
+    "mixed": {
+      "unique": 1,
+      "duplicates": 1,
+      "errors": 1
+    },
+    "mixedPreview": "CSV インポートのプレビューデータ行の総数：3件追加可能な新規記録： 1件重複のため除外： 1件エラーのため除外： 1件CSV 4行目： 数字・時刻・戦略・回・金額・セクター結果に無効値ありキャンセル新規1件を追加",
+    "committed": 2,
+    "saved": 2,
+    "dialogs": [
+      "現在のデータをバックアップの1件で置き換えますか？事前に現在のデータをバックアップします。",
+      "復元に失敗しました： ファイル形式または保存状態を確認してください。",
+      "復元に失敗しました： ルーレット種類が一致しません",
+      "新規1件を追加しますか？重複1件とエラー1件は除外します。",
+      "CSV 検証に失敗しました： 必須列がないか列名が重複しています。"
+    ],
+    "audit": {
+      "missing": [],
+      "englishFallback": []
+    },
+    "overflow": [],
+    "navOverflow": [],
+    "settingsOnly": true,
+    "language": "ja",
+    "wheel": "us",
+    "pageErrors": []
+  },
+  {
+    "restore": true,
+    "rounds": 1,
+    "duplicate": 1,
+    "csvPreview": "CSV インポートのプレビューデータ行の総数：1件追加可能な新規記録： 0件重複のため除外： 1件エラーのため除外： 0件キャンセル新規0件を追加",
+    "mixed": {
+      "unique": 1,
+      "duplicates": 1,
+      "errors": 1
+    },
+    "mixedPreview": "CSV インポートのプレビューデータ行の総数：3件追加可能な新規記録： 1件重複のため除外： 1件エラーのため除外： 1件CSV 4行目： 数字・時刻・戦略・回・金額・セクター結果に無効値ありキャンセル新規1件を追加",
+    "committed": 2,
+    "saved": 2,
+    "dialogs": [
+      "現在のデータをバックアップの1件で置き換えますか？事前に現在のデータをバックアップします。",
+      "復元に失敗しました： ファイル形式または保存状態を確認してください。",
+      "復元に失敗しました： ルーレット種類が一致しません",
+      "新規1件を追加しますか？重複1件とエラー1件は除外します。",
+      "CSV 検証に失敗しました： 必須列がないか列名が重複しています。"
+    ],
+    "audit": {
+      "missing": [],
+      "englishFallback": []
+    },
+    "overflow": [],
+    "navOverflow": [],
+    "settingsOnly": true,
+    "language": "ja",
+    "wheel": "eu",
+    "pageErrors": []
+  },
+  {
+    "restore": true,
+    "rounds": 1,
+    "duplicate": 1,
+    "csvPreview": "Vista previa de importación CSVTotal de filas: 1Nuevos registros disponibles: 0Duplicados excluidos: 1Errores excluidos: 0CancelarAñadir 0 registros nuevos",
+    "mixed": {
+      "unique": 1,
+      "duplicates": 1,
+      "errors": 1
+    },
+    "mixedPreview": "Vista previa de importación CSVTotal de filas: 3Nuevos registros disponibles: 1Duplicados excluidos: 1Errores excluidos: 1Fila CSV 4: Número, hora, estrategia, ronda, importe o resultado inválidoCancelarAñadir 1 registros nuevos",
+    "committed": 2,
+    "saved": 2,
+    "dialogs": [
+      "¿Sustituir los datos actuales por 1 registros de la copia? Primero se guardará una copia de los datos actuales.",
+      "Error de restauración: Compruebe el formato del archivo o el almacenamiento.",
+      "Error de restauración: Tipo de ruleta incompatible",
+      "¿Añadir 1 registros nuevos? Se excluirán 1 duplicados y 1 errores.",
+      "Error de validación CSV: Faltan columnas obligatorias o hay nombres duplicados."
+    ],
+    "audit": {
+      "missing": [],
+      "englishFallback": []
+    },
+    "overflow": [],
+    "navOverflow": [],
+    "settingsOnly": true,
+    "language": "es",
+    "wheel": "us",
+    "pageErrors": []
+  },
+  {
+    "restore": true,
+    "rounds": 1,
+    "duplicate": 1,
+    "csvPreview": "Vista previa de importación CSVTotal de filas: 1Nuevos registros disponibles: 0Duplicados excluidos: 1Errores excluidos: 0CancelarAñadir 0 registros nuevos",
+    "mixed": {
+      "unique": 1,
+      "duplicates": 1,
+      "errors": 1
+    },
+    "mixedPreview": "Vista previa de importación CSVTotal de filas: 3Nuevos registros disponibles: 1Duplicados excluidos: 1Errores excluidos: 1Fila CSV 4: Número, hora, estrategia, ronda, importe o resultado inválidoCancelarAñadir 1 registros nuevos",
+    "committed": 2,
+    "saved": 2,
+    "dialogs": [
+      "¿Sustituir los datos actuales por 1 registros de la copia? Primero se guardará una copia de los datos actuales.",
+      "Error de restauración: Compruebe el formato del archivo o el almacenamiento.",
+      "Error de restauración: Tipo de ruleta incompatible",
+      "¿Añadir 1 registros nuevos? Se excluirán 1 duplicados y 1 errores.",
+      "Error de validación CSV: Faltan columnas obligatorias o hay nombres duplicados."
+    ],
+    "audit": {
+      "missing": [],
+      "englishFallback": []
+    },
+    "overflow": [],
+    "navOverflow": [],
+    "settingsOnly": true,
+    "language": "es",
+    "wheel": "eu",
+    "pageErrors": []
+  },
+  {
+    "restore": true,
+    "rounds": 1,
+    "duplicate": 1,
+    "csvPreview": "Prévia da importação CSVTotal de linhas: 1Novos registros disponíveis: 0Duplicados excluídos: 1Erros excluídos: 0CancelarAdicionar 0 novos registros",
+    "mixed": {
+      "unique": 1,
+      "duplicates": 1,
+      "errors": 1
+    },
+    "mixedPreview": "Prévia da importação CSVTotal de linhas: 3Novos registros disponíveis: 1Duplicados excluídos: 1Erros excluídos: 1Linha CSV 4: Número, hora, estratégia, rodada, valor ou resultado inválidoCancelarAdicionar 1 novos registros",
+    "committed": 2,
+    "saved": 2,
+    "dialogs": [
+      "Substituir os dados atuais por 1 registros do backup? Os dados atuais serão salvos antes.",
+      "Falha na restauração: Verifique o formato do arquivo ou o armazenamento.",
+      "Falha na restauração: Tipo de roleta incompatível",
+      "Adicionar 1 novos registros? Serão excluídos 1 duplicados e 1 erros.",
+      "Falha na validação do CSV: Faltam colunas obrigatórias ou há nomes duplicados."
+    ],
+    "audit": {
+      "missing": [],
+      "englishFallback": []
+    },
+    "overflow": [],
+    "navOverflow": [],
+    "settingsOnly": true,
+    "language": "pt",
+    "wheel": "us",
+    "pageErrors": []
+  },
+  {
+    "restore": true,
+    "rounds": 1,
+    "duplicate": 1,
+    "csvPreview": "Prévia da importação CSVTotal de linhas: 1Novos registros disponíveis: 0Duplicados excluídos: 1Erros excluídos: 0CancelarAdicionar 0 novos registros",
+    "mixed": {
+      "unique": 1,
+      "duplicates": 1,
+      "errors": 1
+    },
+    "mixedPreview": "Prévia da importação CSVTotal de linhas: 3Novos registros disponíveis: 1Duplicados excluídos: 1Erros excluídos: 1Linha CSV 4: Número, hora, estratégia, rodada, valor ou resultado inválidoCancelarAdicionar 1 novos registros",
+    "committed": 2,
+    "saved": 2,
+    "dialogs": [
+      "Substituir os dados atuais por 1 registros do backup? Os dados atuais serão salvos antes.",
+      "Falha na restauração: Verifique o formato do arquivo ou o armazenamento.",
+      "Falha na restauração: Tipo de roleta incompatível",
+      "Adicionar 1 novos registros? Serão excluídos 1 duplicados e 1 erros.",
+      "Falha na validação do CSV: Faltam colunas obrigatórias ou há nomes duplicados."
+    ],
+    "audit": {
+      "missing": [],
+      "englishFallback": []
+    },
+    "overflow": [],
+    "navOverflow": [],
+    "settingsOnly": true,
+    "language": "pt",
+    "wheel": "eu",
+    "pageErrors": []
+  },
+  {
+    "restore": true,
+    "rounds": 1,
+    "duplicate": 1,
+    "csvPreview": "CSV-ImportvorschauDatenzeilen gesamt: 1Neue verfügbare Einträge: 0Ausgeschlossene Duplikate: 1Fehlerhafte Einträge ausgeschlossen: 0Abbrechen0 neue Einträge hinzufügen",
+    "mixed": {
+      "unique": 1,
+      "duplicates": 1,
+      "errors": 1
+    },
+    "mixedPreview": "CSV-ImportvorschauDatenzeilen gesamt: 3Neue verfügbare Einträge: 1Ausgeschlossene Duplikate: 1Fehlerhafte Einträge ausgeschlossen: 1CSV-Zeile 4: Ungültige Zahl, Zeit, Strategie, Runde, Einsatz oder SektorwertungAbbrechen1 neue Einträge hinzufügen",
+    "committed": 2,
+    "saved": 2,
+    "dialogs": [
+      "Aktuelle Daten durch 1 Sicherungseinträge ersetzen? Die aktuellen Daten werden vorher gesichert.",
+      "Wiederherstellung fehlgeschlagen: Dateiformat oder Speicherstatus prüfen.",
+      "Wiederherstellung fehlgeschlagen: Roulette-Typ stimmt nicht überein",
+      "1 neue Einträge hinzufügen? 1 Duplikate und 1 Fehler werden ausgeschlossen.",
+      "CSV-Prüfung fehlgeschlagen: Pflichtspalten fehlen oder Spaltennamen sind doppelt."
+    ],
+    "audit": {
+      "missing": [],
+      "englishFallback": []
+    },
+    "overflow": [],
+    "navOverflow": [],
+    "settingsOnly": true,
+    "language": "de",
+    "wheel": "us",
+    "pageErrors": []
+  },
+  {
+    "restore": true,
+    "rounds": 1,
+    "duplicate": 1,
+    "csvPreview": "CSV-ImportvorschauDatenzeilen gesamt: 1Neue verfügbare Einträge: 0Ausgeschlossene Duplikate: 1Fehlerhafte Einträge ausgeschlossen: 0Abbrechen0 neue Einträge hinzufügen",
+    "mixed": {
+      "unique": 1,
+      "duplicates": 1,
+      "errors": 1
+    },
+    "mixedPreview": "CSV-ImportvorschauDatenzeilen gesamt: 3Neue verfügbare Einträge: 1Ausgeschlossene Duplikate: 1Fehlerhafte Einträge ausgeschlossen: 1CSV-Zeile 4: Ungültige Zahl, Zeit, Strategie, Runde, Einsatz oder SektorwertungAbbrechen1 neue Einträge hinzufügen",
+    "committed": 2,
+    "saved": 2,
+    "dialogs": [
+      "Aktuelle Daten durch 1 Sicherungseinträge ersetzen? Die aktuellen Daten werden vorher gesichert.",
+      "Wiederherstellung fehlgeschlagen: Dateiformat oder Speicherstatus prüfen.",
+      "Wiederherstellung fehlgeschlagen: Roulette-Typ stimmt nicht überein",
+      "1 neue Einträge hinzufügen? 1 Duplikate und 1 Fehler werden ausgeschlossen.",
+      "CSV-Prüfung fehlgeschlagen: Pflichtspalten fehlen oder Spaltennamen sind doppelt."
+    ],
+    "audit": {
+      "missing": [],
+      "englishFallback": []
+    },
+    "overflow": [],
+    "navOverflow": [],
+    "settingsOnly": true,
+    "language": "de",
+    "wheel": "eu",
+    "pageErrors": []
+  },
+  {
+    "restore": true,
+    "rounds": 1,
+    "duplicate": 1,
+    "csvPreview": "Aperçu de l’importation CSVNombre total de lignes : 1Nouveaux enregistrements disponibles : 0Doublons exclus : 1Erreurs exclues : 0AnnulerAjouter 0 nouveaux enregistrements",
+    "mixed": {
+      "unique": 1,
+      "duplicates": 1,
+      "errors": 1
+    },
+    "mixedPreview": "Aperçu de l’importation CSVNombre total de lignes : 3Nouveaux enregistrements disponibles : 1Doublons exclus : 1Erreurs exclues : 1Ligne CSV 4 : Numéro, heure, stratégie, tour, mise ou résultat invalideAnnulerAjouter 1 nouveaux enregistrements",
+    "committed": 2,
+    "saved": 2,
+    "dialogs": [
+      "Remplacer les données actuelles par 1 enregistrements de la sauvegarde ? Les données actuelles seront sauvegardées au préalable.",
+      "Échec de la restauration : Vérifiez le format du fichier ou l’état du stockage.",
+      "Échec de la restauration : Type de roulette incompatible",
+      "Ajouter 1 nouveaux enregistrements ? 1 doublons et 1 erreurs seront exclus.",
+      "Échec de la validation CSV : Colonnes obligatoires manquantes ou noms en double."
+    ],
+    "audit": {
+      "missing": [],
+      "englishFallback": []
+    },
+    "overflow": [],
+    "navOverflow": [],
+    "settingsOnly": true,
+    "language": "fr",
+    "wheel": "us",
+    "pageErrors": []
+  },
+  {
+    "restore": true,
+    "rounds": 1,
+    "duplicate": 1,
+    "csvPreview": "Aperçu de l’importation CSVNombre total de lignes : 1Nouveaux enregistrements disponibles : 0Doublons exclus : 1Erreurs exclues : 0AnnulerAjouter 0 nouveaux enregistrements",
+    "mixed": {
+      "unique": 1,
+      "duplicates": 1,
+      "errors": 1
+    },
+    "mixedPreview": "Aperçu de l’importation CSVNombre total de lignes : 3Nouveaux enregistrements disponibles : 1Doublons exclus : 1Erreurs exclues : 1Ligne CSV 4 : Numéro, heure, stratégie, tour, mise ou résultat invalideAnnulerAjouter 1 nouveaux enregistrements",
+    "committed": 2,
+    "saved": 2,
+    "dialogs": [
+      "Remplacer les données actuelles par 1 enregistrements de la sauvegarde ? Les données actuelles seront sauvegardées au préalable.",
+      "Échec de la restauration : Vérifiez le format du fichier ou l’état du stockage.",
+      "Échec de la restauration : Type de roulette incompatible",
+      "Ajouter 1 nouveaux enregistrements ? 1 doublons et 1 erreurs seront exclus.",
+      "Échec de la validation CSV : Colonnes obligatoires manquantes ou noms en double."
+    ],
+    "audit": {
+      "missing": [],
+      "englishFallback": []
+    },
+    "overflow": [],
+    "navOverflow": [],
+    "settingsOnly": true,
+    "language": "fr",
+    "wheel": "eu",
+    "pageErrors": []
+  },
+  {
+    "restore": true,
+    "rounds": 1,
+    "duplicate": 1,
+    "csvPreview": "CSV 导入预览数据总行数：1可添加的新记录： 0 条已排除重复项： 1 条已排除错误项： 0 条取消添加 0 条新记录",
+    "mixed": {
+      "unique": 1,
+      "duplicates": 1,
+      "errors": 1
+    },
+    "mixedPreview": "CSV 导入预览数据总行数：3可添加的新记录： 1 条已排除重复项： 1 条已排除错误项： 1 条CSV 第 4 行： 数字、时间、策略、轮次、金额或区域结果无效取消添加 1 条新记录",
+    "committed": 2,
+    "saved": 2,
+    "dialogs": [
+      "用备份中的 1 条记录替换当前数据吗？将先备份当前数据。",
+      "恢复失败： 请检查文件格式或存储状态。",
+      "恢复失败： 轮盘类型不匹配",
+      "添加 1 条新记录吗？将排除 1 条重复项和 1 条错误项。",
+      "CSV 验证失败： 缺少必需列或列名重复。"
+    ],
+    "audit": {
+      "missing": [],
+      "englishFallback": []
+    },
+    "overflow": [],
+    "navOverflow": [],
+    "settingsOnly": true,
+    "language": "zh",
+    "wheel": "us",
+    "pageErrors": []
+  },
+  {
+    "restore": true,
+    "rounds": 1,
+    "duplicate": 1,
+    "csvPreview": "CSV 导入预览数据总行数：1可添加的新记录： 0 条已排除重复项： 1 条已排除错误项： 0 条取消添加 0 条新记录",
+    "mixed": {
+      "unique": 1,
+      "duplicates": 1,
+      "errors": 1
+    },
+    "mixedPreview": "CSV 导入预览数据总行数：3可添加的新记录： 1 条已排除重复项： 1 条已排除错误项： 1 条CSV 第 4 行： 数字、时间、策略、轮次、金额或区域结果无效取消添加 1 条新记录",
+    "committed": 2,
+    "saved": 2,
+    "dialogs": [
+      "用备份中的 1 条记录替换当前数据吗？将先备份当前数据。",
+      "恢复失败： 请检查文件格式或存储状态。",
+      "恢复失败： 轮盘类型不匹配",
+      "添加 1 条新记录吗？将排除 1 条重复项和 1 条错误项。",
+      "CSV 验证失败： 缺少必需列或列名重复。"
+    ],
+    "audit": {
+      "missing": [],
+      "englishFallback": []
+    },
+    "overflow": [],
+    "navOverflow": [],
+    "settingsOnly": true,
+    "language": "zh",
+    "wheel": "eu",
+    "pageErrors": []
+  }
+]
